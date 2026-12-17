@@ -10,7 +10,6 @@ import {
   Building2,
   ArrowRight,
   Phone,
-  HelpCircle,
   Lock,
   RefreshCw,
   Eye,
@@ -280,15 +279,12 @@ export default function FAQSection() {
 
   return (
     <section className="relative overflow-hidden bg-brand-light px-4 py-14 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
-      {/* Background Accent */}
-      <div className="pointer-events-none absolute -right-40 -top-40 h-96 w-96 rounded-full bg-brand-primary/5 blur-3xl" />
-      <div className="pointer-events-none absolute -bottom-40 -left-40 h-96 w-96 rounded-full bg-brand-primary/5 blur-3xl" />
-
+      
       <div className="relative mx-auto max-w-[1000px]">
         {/* Section Heading */}
         <div className="mb-10 text-center sm:mb-12">
-          <div className="mb-4 inline-flex items-center gap-2 rounded-sm bg-brand-primary-soft px-4 py-2 text-brand-primary">
-            <HelpCircle size={15} />
+          <div className="mb-4 inline-flex items-center gap-2 rounded-smpx-4 py-2 text-brand-primary">
+            
             <span className="text-[11px] font-bold uppercase tracking-[0.16em]">
               Frequently Asked Questions
             </span>
@@ -298,7 +294,6 @@ export default function FAQSection() {
             Questions? We Have Answers.
           </h2>
 
-          <div className="mx-auto mt-4 h-[3px] w-12 bg-brand-primary" />
 
           <p className="mx-auto mt-4 max-w-2xl text-sm leading-6 text-brand-gray sm:text-base">
             Find answers to common questions about our electrical, security and
@@ -316,7 +311,7 @@ export default function FAQSection() {
                 key={faq.question}
                 className={`overflow-hidden rounded-md border bg-white transition-shadow duration-300 ${
                   isOpen
-                    ? "border-brand-border shadow-md"
+                    ? "border-brand-border shadow-sm"
                     : "border-brand-border shadow-sm hover:shadow-md"
                 }`}
               >
@@ -384,17 +379,11 @@ export default function FAQSection() {
               className="inline-flex items-center justify-center gap-2 rounded-sm bg-brand-primary px-6 py-3 text-sm font-semibold text-white transition-colors duration-300 hover:bg-brand-primary-dark"
             >
               <Phone size={16} />
-              Contact Our Team
+              Talk to an Engineer
               <ArrowRight size={16} />
             </a>
 
-            <a
-              href="/services"
-              className="inline-flex items-center justify-center gap-2 rounded-sm border border-brand-border bg-white px-6 py-3 text-sm font-semibold text-brand-dark transition-colors duration-300 hover:border-brand-primary hover:text-brand-primary"
-            >
-              Explore Our Services
-              <ArrowRight size={16} />
-            </a>
+        
           </div>
         </div>
       </div>

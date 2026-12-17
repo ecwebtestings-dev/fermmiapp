@@ -1,9 +1,10 @@
-import Home from "./pages/public/Home";
+
+import Approutes from './routes/Approutes'
 
 export default function App() {
   return (
     <>
-     <Home/> 
+     <Approutes/> 
     </>
   )
 }

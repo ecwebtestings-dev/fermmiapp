@@ -1,5 +1,5 @@
+@import url("https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&display=swap");
 @import "tailwindcss";
-@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&display=swap');
 
 @theme {
   --font-sans: "Segoe UI", Arial, sans-serif;
@@ -31,26 +31,24 @@
   }
 }
 
-
-
 @theme {
   /* Primary brand colours */
-  --color-brand-primary: #087FE5;
-  --color-brand-primary-dark: #0669C2;
-  --color-brand-primary-light: #35A1FF;
-  --color-brand-primary-soft: #EAF4FF;
+  --color-brand-primary: #087fe5;
+  --color-brand-primary-dark: #0669c2;
+  --color-brand-primary-light: #35a1ff;
+  --color-brand-primary-soft: #eaf4ff;
 
   /* Dark surfaces */
   --color-brand-dark: #061426;
-  --color-brand-dark-secondary: #0B1D33;
-  --color-brand-dark-tertiary: #122A45;
+  --color-brand-dark-secondary: #0b1d33;
+  --color-brand-dark-tertiary: #122a45;
 
   /* Neutral colours */
-  --color-brand-white: #FFFFFF;
-  --color-brand-light: #F7F9FC;
-  --color-brand-gray: #64748B;
-  --color-brand-muted: #94A3B8;
-  --color-brand-border: #E2E8F0;
+  --color-brand-white: #ffffff;
+  --color-brand-light: #f7f9fc;
+  --color-brand-gray: #64748b;
+  --color-brand-muted: #94a3b8;
+  --color-brand-border: #e2e8f0;
 
   /* Typography */
   --font-sans: "Segoe UI", Arial, sans-serif;

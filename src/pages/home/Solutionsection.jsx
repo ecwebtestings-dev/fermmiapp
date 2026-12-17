@@ -89,7 +89,6 @@ export default function SolutionsSection() {
             Integrated Systems for Every Environment
           </h2>
 
-          <div className="mx-auto mt-5 h-[3px] w-12 bg-brand-primary" />
 
           <p className="mx-auto mt-5 max-w-2xl text-sm leading-7 text-brand-gray sm:text-base">
             From security and fire protection to networking and automation, we

@@ -1,0 +1,132 @@
+import { useEffect, useState } from "react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
+
+import Images from "../../assets/images";
+
+// NAVIGATION LINKS
+const navigationLinks = [
+  { name: "Home", link: "/" },
+  { name: "Services", link: "/services" },
+  { name: "Projects", link: "/projects" },
+  { name: "About Us", link: "/about" },
+  { name: "Contact", link: "/contact" },
+];
+
+function Header() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  // HEADER SCROLL EFFECT
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 40);
+    };
+
+    handleScroll();
+
+    window.addEventListener("scroll", handleScroll, {
+      passive: true,
+    });
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+    };
+  }, []);
+
+  return (
+    <header
+      className={`fixed left-0 right-0 top-0 z-50 transition-colors duration-300 ${
+        scrolled ? "bg-white shadow-md" : "bg-transparent"
+      }`}
+    >
+      <div className="mx-auto flex h-[82px] max-w-[1600px] items-center justify-between px-5 sm:px-8 md:px-12 lg:px-16">
+        {/* LOGO */}
+        <a href="/" className="flex shrink-0 items-center gap-3">
+          <img
+            src={Images.logo2}
+            alt="Fermi Logo"
+            className="h-11 w-auto object-contain"
+          />
+
+          <span
+            className={`flex flex-col transition-colors duration-300 ${
+              scrolled ? "text-brand-dark" : "text-white"
+            }`}
+          >
+            <span className="text-xl font-bold tracking-wide">FERMI</span>
+
+            <span className="text-[10px] font-medium tracking-wider">
+              PROFESSIONAL IT SOLUTIONS
+            </span>
+          </span>
+        </a>
+
+        {/* DESKTOP NAVIGATION */}
+        <nav className="hidden items-center gap-7 lg:flex xl:gap-9">
+          {navigationLinks.map((item) => (
+            <a
+              key={item.name}
+              href={item.link}
+              className={`text-sm font-semibold transition-colors hover:text-brand-primary ${
+                scrolled ? "text-brand-dark" : "text-white"
+              }`}
+            >
+              {item.name}
+            </a>
+          ))}
+        </nav>
+
+        {/* APPOINTMENT BUTTON */}
+        <a
+          href="/appointments"
+          className="hidden items-center gap-2 rounded-sm bg-brand-primary px-5 py-3 text-sm font-semibold text-white hover:bg-brand-primary-dark md:flex"
+        >
+          Book Appointment
+          <ArrowUpRight size={17} />
+        </a>
+
+        {/* MOBILE MENU BUTTON */}
+        <button
+          type="button"
+          onClick={() => setMenuOpen((open) => !open)}
+          aria-label="Toggle navigation"
+          aria-expanded={menuOpen}
+          className={`p-2 lg:hidden ${
+            scrolled ? "text-brand-dark" : "text-white"
+          }`}
+        >
+          {menuOpen ? <X size={25} /> : <Menu size={25} />}
+        </button>
+      </div>
+
+      {/* MOBILE NAVIGATION */}
+      {menuOpen && (
+        <div className="border-t border-brand-border bg-white px-6 py-6 shadow-lg lg:hidden">
+          <nav className="flex flex-col gap-5">
+            {navigationLinks.map((item) => (
+              <a
+                key={item.name}
+                href={item.link}
+                onClick={() => setMenuOpen(false)}
+                className="text-sm font-semibold text-brand-dark hover:text-brand-primary"
+              >
+                {item.name}
+              </a>
+            ))}
+
+            <a
+              href="/appointments"
+              onClick={() => setMenuOpen(false)}
+              className="mt-2 flex items-center justify-center gap-2 rounded-sm bg-brand-primary px-5 py-3 text-sm font-semibold text-white"
+            >
+              Book Appointment
+              <ArrowUpRight size={17} />
+            </a>
+          </nav>
+        </div>
+      )}
+    </header>
+  );
+}
+
+export default Header;

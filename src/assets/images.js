@@ -3,6 +3,8 @@ import firealarm from "../assets/firealarm.jpeg";
 import cctvcamera from "../assets/cctvcamera.jpg";
 import netrag from "../assets/netRag.png";
 import smartdoor from "../assets/SmartDoor.png";
+import user_profile_icon from "../assets/user-profile-icon.png";
+
 
 
 const Images = {
@@ -10,7 +12,8 @@ const Images = {
   firealarm,
   cctvcamera,
   netrag,
-  smartdoor
+  smartdoor,
+  user_profile_icon
 };
 
 export default Images;
