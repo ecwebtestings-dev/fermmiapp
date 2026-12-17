@@ -1,0 +1,65 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&display=swap');
+
+@theme {
+  --font-sans: "Segoe UI", Arial, sans-serif;
+  --font-arial: "Arial", sans-serif;
+
+  --animate-slide-up: slideUp 0.8s ease forwards;
+  --animate-fade-in: fadeIn 0.8s ease forwards;
+
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+
+    to {
+      opacity: 1;
+    }
+  }
+}
+
+
+
+@theme {
+  /* Primary brand colours */
+  --color-brand-primary: #087FE5;
+  --color-brand-primary-dark: #0669C2;
+  --color-brand-primary-light: #35A1FF;
+  --color-brand-primary-soft: #EAF4FF;
+
+  /* Dark surfaces */
+  --color-brand-dark: #061426;
+  --color-brand-dark-secondary: #0B1D33;
+  --color-brand-dark-tertiary: #122A45;
+
+  /* Neutral colours */
+  --color-brand-white: #FFFFFF;
+  --color-brand-light: #F7F9FC;
+  --color-brand-gray: #64748B;
+  --color-brand-muted: #94A3B8;
+  --color-brand-border: #E2E8F0;
+
+  /* Typography */
+  --font-sans: "Segoe UI", Arial, sans-serif;
+  --font-oswald: "Oswald", sans-serif;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background-color: var(--color-brand-light);
+  color: var(--color-brand-dark);
+}
