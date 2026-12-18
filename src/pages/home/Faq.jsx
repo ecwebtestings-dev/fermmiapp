@@ -1,7 +1,6 @@
 import { useState } from "react";
 import {
   ChevronDown,
-  ShieldCheck,
   CheckCircle2,
   Network,
   Server,
@@ -10,9 +9,6 @@ import {
   Building2,
   ArrowRight,
   Phone,
-  Lock,
-  RefreshCw,
-  Eye,
 } from "lucide-react";
 
 const faqItems = [
@@ -108,47 +104,6 @@ const faqItems = [
     ),
   },
   {
-    question: "How do you protect customer data and connected systems?",
-    answer: (
-      <>
-        We consider security during system planning, installation and
-        configuration. Depending on the project, our approach may include:
-        <ul className="mt-3 space-y-2">
-          {[
-            {
-              icon: ShieldCheck,
-              text: "Appropriate security configurations and access permissions.",
-            },
-            {
-              icon: Lock,
-              text: "Secure credentials and protected system access.",
-            },
-            {
-              icon: RefreshCw,
-              text: "Software updates and security maintenance where applicable.",
-            },
-            {
-              icon: Eye,
-              text: "Guidance on monitoring and responsible system use.",
-            },
-          ].map((item) => {
-            const Icon = item.icon;
-
-            return (
-              <li key={item.text} className="flex items-start gap-2">
-                <Icon
-                  size={17}
-                  className="mt-0.5 shrink-0 text-brand-primary"
-                />
-                <span>{item.text}</span>
-              </li>
-            );
-          })}
-        </ul>
-      </>
-    ),
-  },
-  {
     question: "What IT support services do you provide?",
     answer: (
       <>
@@ -196,78 +151,8 @@ const faqItems = [
       </>
     ),
   },
-  {
-    question: "What is the process for starting a new installation project?",
-    answer: (
-      <>
-        We follow a structured process to understand your needs and deliver an
-        appropriate solution.
-        <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
-          {[
-            {
-              number: "01",
-              title: "Consultation",
-              description: "Understand your requirements.",
-            },
-            {
-              number: "02",
-              title: "Assessment",
-              description: "Evaluate the installation site.",
-            },
-            {
-              number: "03",
-              title: "Installation",
-              description: "Install and configure the system.",
-            },
-            {
-              number: "04",
-              title: "Testing & Support",
-              description: "Test operation and provide guidance.",
-            },
-          ].map((step) => (
-            <div
-              key={step.number}
-              className="rounded-md bg-brand-primary-soft p-3"
-            >
-              <span className="mb-3 flex h-8 w-8 items-center justify-center rounded-full bg-brand-primary text-xs font-bold text-white">
-                {step.number}
-              </span>
-
-              <h4 className="text-xs font-bold text-brand-dark">
-                {step.title}
-              </h4>
-
-              <p className="mt-1 text-xs leading-5 text-brand-gray">
-                {step.description}
-              </p>
-            </div>
-          ))}
-        </div>
-      </>
-    ),
-  },
-  {
-    question: "Do you provide maintenance after installation?",
-    answer: (
-      <>
-        Yes. We can provide maintenance, troubleshooting and technical
-        assistance for installed systems. The support arrangements and
-        maintenance schedule depend on the type of system and the agreement made
-        for your project.
-      </>
-    ),
-  },
-  {
-    question: "How can I request a quotation or book your services?",
-    answer: (
-      <>
-        You can contact us through our website inquiry form, call our team or
-        request an appointment. Share your location, the service you need and a
-        brief description of your requirements. We will review your request and
-        guide you on the next steps.
-      </>
-    ),
-  },
+ 
+  
 ];
 
 export default function FAQSection() {
@@ -311,8 +196,8 @@ export default function FAQSection() {
                 key={faq.question}
                 className={`overflow-hidden rounded-md border bg-white transition-shadow duration-300 ${
                   isOpen
-                    ? "border-brand-border shadow-sm"
-                    : "border-brand-border shadow-sm hover:shadow-md"
+                    ? "border-brand-border"
+                    : "border-brand-border"
                 }`}
               >
                 <button

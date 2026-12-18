@@ -36,13 +36,13 @@ const Appointment = () => {
       icon: Headset,
       title: "Technical Support",
       description:
-        "Get assistance with CCTV, electrical installations, access control, networking and other technical services.",
+        "Get assistance with our services.",
     },
     {
       id: 3,
       icon: Phone,
       title: "Phone Number",
-      description: "+256 7XX XXX XXX",
+      description: "+256 760271098",
     },
   ];
 
@@ -51,7 +51,7 @@ const Appointment = () => {
     "w-full rounded-sm border border-brand-border bg-white px-3 py-2.5 text-sm text-brand-dark outline-none transition-colors placeholder:text-slate-400 focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/10";
 
   const labelClass =
-    "mb-1.5 block text-[11px] font-bold uppercase tracking-[0.08em] text-slate-500";
+    "mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.08em] text-slate-500";
 
   // Handle form input changes.
   const handleChange = (event) => {
@@ -95,24 +95,23 @@ const Appointment = () => {
 
         {/* HERO CONTENT */}
         <div className="relative z-10 mx-auto w-full max-w-[1200px] px-5 py-16 sm:px-8 lg:px-5 lg:py-20">
-          <p className="mb-4 text-xs font-bold uppercase tracking-[0.22em] text-brand-primary-light sm:text-sm">
+          <p className="mb-4 text-xs font-semibold uppercase tracking-[0.22em] text-brand-primary-light sm:text-sm">
             BOOK AN APPOINTMENT
           </p>
 
-          <h1 className="max-w-5xl text-3xl font-bold leading-tight tracking-tight text-white sm:text-5xl lg:text-[58px]">
-            Let's discuss your project.
+          <h1 className="max-w-5xl text-3xl font-arial font-bold leading-tight tracking-tight text-white sm:text-5xl lg:text-[58px]">
+            Start an engineering inquiry.
           </h1>
 
-          <p className="mt-5 max-w-2xl text-sm leading-7 text-slate-300 sm:text-base sm:leading-8">
-            Tell us about your installation requirements and our team will help
-            you plan the right electrical, security or IT solution for your
-            property or facility.
+          <p className="mt-3 max-w-2xl text-sm font-arial leading-7 text-slate-300 sm:text-base sm:leading-8">
+            Send your appointment requirements and our team will help contact you
+            and discuss more about your needs.
           </p>
         </div>
       </section>
 
       {/* ================= APPOINTMENT SECTION ================= */}
-      <section className="bg-white px-4 py-10 sm:px-6 sm:py-14 lg:px-8 lg:py-16">
+      <section className="bg-blue-50 px-4 py-10 sm:px-6 sm:py-14 lg:px-8 lg:py-16">
         <div className="mx-auto grid max-w-[1400px] grid-cols-1 items-start gap-7 lg:grid-cols-[0.85fr_1.15fr] lg:gap-10">
           {/* ================= LEFT INFORMATION COLUMN ================= */}
           <div className="space-y-3">
@@ -191,15 +190,6 @@ const Appointment = () => {
                   <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.15em] text-brand-primary">
                     APPOINTMENT REQUEST
                   </p>
-
-                  <h2 className="text-2xl font-bold text-brand-dark sm:text-3xl">
-                    Schedule an Appointment
-                  </h2>
-
-                  <p className="mt-2 text-sm leading-6 text-brand-gray">
-                    Complete the form below and our team will get in touch with
-                    you.
-                  </p>
                 </div>
 
                 <form onSubmit={handleSubmit} className="space-y-4">
@@ -235,7 +225,7 @@ const Appointment = () => {
                         autoComplete="tel"
                         value={formData.phone}
                         onChange={handleChange}
-                        placeholder="+256 7XX XXX XXX"
+                        placeholder=""
                         required
                         className={inputClass}
                       />
@@ -273,7 +263,7 @@ const Appointment = () => {
                         autoComplete="street-address"
                         value={formData.location}
                         onChange={handleChange}
-                        placeholder="Enter project location"
+                        placeholder=""
                         required
                         className={inputClass}
                       />
@@ -292,29 +282,23 @@ const Appointment = () => {
                       rows={4}
                       value={formData.projectDetails}
                       onChange={handleChange}
-                      placeholder="Describe the installation or service you need, including any relevant project requirements..."
+                      placeholder="Tell us more"
                       required
-                      className={`${inputClass} min-h-[110px] resize-y leading-6`}
+                      className={`${inputClass} min-h-[110px] resize-none leading-6`}
                     />
                   </div>
 
                   {/* SUBMIT BUTTON */}
                   <button
                     type="submit"
-                    className="group flex w-full items-center justify-center gap-3 rounded-sm bg-brand-primary px-5 py-3 text-sm font-semibold text-white transition-colors duration-300 hover:bg-brand-primary-dark"
+                    className="group flex w-full items-center justify-center gap-3 rounded-sm bg-brand-primary px-5 py-3 text-sm font-semibold text-white hover:cursor-pointer"
                   >
-                    Schedule Appointment
+                    Send appointment
                     <ArrowRight
                       size={17}
                       className="transition-transform duration-300 group-hover:translate-x-1"
                     />
                   </button>
-
-                  {/* FORM FOOTNOTE */}
-                  <p className="text-center text-[11px] leading-5 text-brand-gray">
-                    After submitting your request, our team will contact you
-                    soon to discuss your appointment.
-                  </p>
                 </form>
               </>
             )}

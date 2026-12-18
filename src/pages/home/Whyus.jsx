@@ -1,4 +1,12 @@
-import { ShieldCheck, Settings2, Clock3, Headset } from "lucide-react";
+import {
+  ShieldCheck,
+  Settings2,
+  Clock3,
+  Headset,
+  Shield,
+  Workflow,
+  Wrench,
+} from "lucide-react";
 
 const reasons = [
   {
@@ -29,83 +37,95 @@ const reasons = [
 
 const strengths = [
   {
-    value: "SAFETY",
     label: "Safety-focused work",
+    icon: Shield,
   },
   {
-    value: "INTEGRATION",
     label: "Connected systems",
+    icon: Workflow,
   },
   {
-    value: "SUPPORT",
     label: "Customer assistance",
+    icon: Wrench,
   },
 ];
 
 export default function WhyChooseUs() {
   return (
-    <section className="relative overflow-hidden bg-brand-dark px-4 py-20 text-white sm:px-6 lg:px-8 lg:py-28">
+    <section className="relative overflow-hidden bg-brand-dark px-4 py-12 text-white sm:px-6 sm:py-16 lg:px-8 lg:py-28">
       {/* Background Accent */}
       <div className="pointer-events-none absolute -right-40 -top-40 h-[500px] w-[500px] rounded-full bg-brand-primary/10 blur-[120px]" />
 
-      <div className="relative mx-auto grid max-w-[1600px] grid-cols-1 items-center gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16">
+      <div className="relative mx-auto grid max-w-[1600px] grid-cols-1 items-center gap-8 sm:gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16">
         {/* Left Content */}
         <div>
-          <p className="mb-5 text-xs font-bold uppercase tracking-[0.22em] text-brand-primary-light sm:text-sm">
+          <p className="mb-3 text-[11px] font-bold uppercase tracking-[0.2em] text-brand-primary-light sm:mb-5 sm:text-xs sm:tracking-[0.22em] sm:text-sm">
             Why Choose Fermi
           </p>
 
-          <h2 className="max-w-[650px] text-4xl font-bold leading-[1.12] tracking-tight text-white sm:text-5xl lg:text-[50px]">
+          <h2 className="max-w-[650px] text-2xl font-bold leading-[1.15] tracking-tight text-white sm:text-4xl lg:text-[50px]">
             Engineering solutions built around your needs.
           </h2>
 
-          <p className="mt-7 max-w-[560px] text-sm leading-6 text-slate-400 sm:text-base">
+          <p className="mt-4 max-w-[560px] text-[13px] leading-5 text-slate-400 sm:mt-7 sm:text-base sm:leading-6">
             Successful installations require more than equipment. They require
             proper planning, technical expertise and attention to detail. Fermi
-            brings this solutions together through
-            carefully planned installation and support.
+            brings these solutions together.
           </p>
 
-          {/* Strengths */}
-          <div className="mt-10 grid grid-cols-3 border-y border-white/10 py-7">
-            {strengths.map((item, index) => (
-              <div
-                key={item.value}
-                className={`px-2 text-center sm:px-4 ${
-                  index !== 2 ? "border-r border-white/10" : ""
-                }`}
-              >
-                <h3 className="text-lg font-bold tracking-tight text-white sm:text-2xl">
-                  {item.value}
-                </h3>
+          {/* Strengths with Icons */}
+          <div className="mt-7 grid grid-cols-3 border-y border-white/10 py-5 sm:mt-10 sm:py-7">
+            {strengths.map((item, index) => {
+              const Icon = item.icon;
 
-                <p className="mt-2 text-[9px] font-medium uppercase tracking-[0.12em] text-slate-400 sm:text-[10px]">
-                  {item.label}
-                </p>
-              </div>
-            ))}
+              return (
+                <div
+                  key={item.label}
+                  className={`flex flex-col items-center px-1.5 text-center sm:px-4 ${
+                    index !== 2 ? "border-r border-white/10" : ""
+                  }`}
+                >
+                  <Icon
+                    size={24}
+                    strokeWidth={1.7}
+                    className="text-brand-primary-light sm:h-[30px] sm:w-[30px]"
+                  />
+
+                  <p className="mt-2 text-[8px] font-medium uppercase tracking-[0.06em] text-slate-400 sm:mt-3 sm:text-[10px] sm:tracking-[0.12em]">
+                    {item.label}
+                  </p>
+                </div>
+              );
+            })}
           </div>
         </div>
 
         {/* Right Feature Cards */}
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:gap-5">
           {reasons.map((reason) => {
             const Icon = reason.icon;
 
             return (
               <article
                 key={reason.title}
-                className="min-h-[230px] rounded-lg bg-brand-dark-secondary p-6 transition-colors duration-300 hover:bg-brand-dark-tertiary sm:p-7"
+                className="min-h-0 rounded-md bg-brand-dark-secondary p-4 transition-colors duration-300 hover:bg-brand-dark-tertiary sm:min-h-[215px] sm:p-5 lg:min-h-[230px] lg:rounded-lg lg:p-7"
               >
-                <div className="mb-6 flex h-12 w-12 items-center justify-center rounded-full bg-brand-primary text-white">
-                  <Icon size={23} strokeWidth={1.8} />
+                {/* Icon */}
+                <div className="mb-3 flex h-9 w-9 items-center justify-center rounded-full bg-brand-primary text-white sm:mb-5 sm:h-11 sm:w-11 lg:mb-6 lg:h-12 lg:w-12">
+                  <Icon
+                    size={19}
+                    strokeWidth={1.8}
+                    className="sm:w-[21px] sm:h-[21px] lg:w-[23px] lg:h-[23px]"
+                  />
                 </div>
 
-                <h3 className="mb-3 text-lg font-bold leading-snug text-white sm:text-lg">
+                {/* Title */}
+                <h3 className="mb-1.5 text-base font-bold leading-snug text-white sm:mb-2.5 sm:text-lg">
                   {reason.title}
                 </h3>
 
-                <p className="text-sm leading-5 text-slate-400">
+                {/* Description */}
+                <p className="text-[12px] leading-[1.6] text-slate-400 sm:text-sm sm:leading-5">
                   {reason.description}
                 </p>
               </article>

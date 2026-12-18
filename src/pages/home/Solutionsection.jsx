@@ -76,12 +76,15 @@ const benefits = [
 ];
 
 export default function SolutionsSection() {
+  // Duplicate the cards to create a seamless marquee loop.
+  const marqueeSolutions = [...solutions, ...solutions];
+
   return (
-    <section className="bg-brand-light px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
+    <section className="overflow-hidden bg-brand-light px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
       <div className="mx-auto max-w-[1600px]">
         {/* Section Heading */}
         <div className="mb-12 text-center sm:mb-14">
-          <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-brand-primary sm:text-sm">
+          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-brand-primary sm:text-sm">
             Our Solutions
           </p>
 
@@ -89,41 +92,43 @@ export default function SolutionsSection() {
             Integrated Systems for Every Environment
           </h2>
 
-
-          <p className="mx-auto mt-5 max-w-2xl text-sm leading-7 text-brand-gray sm:text-base">
+          <p className="mx-auto mt-5 max-w-2xl text-sm leading-6 text-brand-gray">
             From security and fire protection to networking and automation, we
             install and integrate reliable technology systems that help protect
             people, property and operations.
           </p>
         </div>
 
-        {/* Solutions Grid */}
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-6">
-          {solutions.map((solution) => (
-            <article
-              key={solution.id}
-              className="group min-w-0 overflow-hidden rounded-lg bg-white shadow-sm transition-shadow duration-300 hover:shadow-md"
-            >
-              <div className="h-48 overflow-hidden bg-brand-border sm:h-44 lg:h-48">
-                <img
-                  src={solution.image}
-                  alt={solution.alt}
-                  loading="lazy"
-                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                />
-              </div>
+        {/* Moving Solutions Marquee */}
+        <div className="solutions-marquee relative w-full overflow-hidden">
+          <div className="solutions-track flex w-max gap-5">
+            {marqueeSolutions.map((solution, index) => (
+              <article
+                key={`${solution.id}-${index}`}
+                aria-hidden={index >= solutions.length}
+                className="group w-[260px] shrink-0 overflow-hidden rounded-sm bg-white sm:w-[220px] lg:w-[250px]"
+              >
+                <div className="h-40 overflow-hidden bg-brand-border">
+                  <img
+                    src={solution.image}
+                    alt={solution.alt}
+                    loading="lazy"
+                    className="h-full w-full object-cover transition-transform duration-500"
+                  />
+                </div>
 
-              <div className="px-4 py-4 text-center">
-                <h3 className="mb-2 text-base font-bold leading-snug text-brand-dark">
-                  {solution.title}
-                </h3>
+                <div className="px-4 py-4 text-center">
+                  <h3 className="mb-2 text-base font-semibold leading-snug text-brand-dark">
+                    {solution.title}
+                  </h3>
 
-                <p className="text-sm leading-6 text-brand-gray">
-                  {solution.description}
-                </p>
-              </div>
-            </article>
-          ))}
+                  <p className="text-sm leading-5 text-brand-gray">
+                    {solution.description}
+                  </p>
+                </div>
+              </article>
+            ))}
+          </div>
         </div>
 
         {/* View All Services */}

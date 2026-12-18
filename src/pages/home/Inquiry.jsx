@@ -1,4 +1,4 @@
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Clock3, Settings2, Headset } from "lucide-react";
 
 const inquirySubjects = [
   "Domestic Services",
@@ -13,16 +13,16 @@ const inquirySubjects = [
 
 const inquiryHighlights = [
   {
-    title: "24 Hours",
     description: "INITIAL RESPONSE",
+    icon: Clock3,
   },
   {
-    title: "Custom",
     description: "TAILORED SOLUTIONS",
+    icon: Settings2,
   },
   {
-    title: "National",
     description: "TECHNICAL SUPPORT",
+    icon: Headset,
   },
 ];
 
@@ -61,22 +61,28 @@ export default function InquirySection() {
             solution.
           </p>
 
-          {/* Inquiry Highlights */}
-          <div className="hidden sm:flex mt-8 grid grid-cols-3 gap-2.5 sm:gap-3 lg:mt-10">
-            {inquiryHighlights.map((item) => (
-              <div
-                key={item.title}
-                className="rounded-md border border-white/10 bg-white/[0.05] px-3 py-4 sm:px-4"
-              >
-                <h3 className="text-base font-bold text-white sm:text-xl">
-                  {item.title}
-                </h3>
+          {/* Inquiry Highlights with Icons */}
+          <div className="mt-8 hidden grid-cols-3 gap-2.5 sm:grid lg:mt-10 sm:gap-3">
+            {inquiryHighlights.map((item) => {
+              const Icon = item.icon;
 
-                <p className="mt-1.5 text-[9px] leading-4 tracking-[0.08em] text-slate-400 sm:text-[10px]">
-                  {item.description}
-                </p>
-              </div>
-            ))}
+              return (
+                <div
+                  key={item.description}
+                  className="flex flex-col items-center rounded-md border border-white/10 bg-white/[0.05] px-3 py-4 text-center sm:px-4"
+                >
+                  <Icon
+                    size={30}
+                    strokeWidth={1.7}
+                    className="text-brand-primary-light"
+                  />
+
+                  <p className="mt-3 text-[9px] leading-4 tracking-[0.08em] text-slate-400 sm:text-[10px]">
+                    {item.description}
+                  </p>
+                </div>
+              );
+            })}
           </div>
         </div>
 

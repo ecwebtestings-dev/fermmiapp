@@ -27,20 +27,19 @@ const workflowSteps = [
 
 export default function ProjectWorkflow() {
   return (
-    <section className="relative overflow-hidden bg-brand-light px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
+    <section className="relative overflow-hidden bg-brand-light px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
       <div className="mx-auto max-w-[1500px]">
         {/* Section Heading */}
-        <div className="mx-auto mb-12 max-w-[800px] text-center sm:mb-16">
-          <p className="mb-4 text-xs font-bold uppercase tracking-[0.22em] text-brand-primary">
+        <div className="mx-auto mb-8 max-w-[900px] text-center sm:mb-12 lg:mb-16">
+          <p className="mb-3 text-[11px] font-bold uppercase tracking-[0.2em] text-brand-primary sm:mb-4 sm:text-xs sm:tracking-[0.22em]">
             Project Workflow
           </p>
 
-          <h2 className="text-3xl font-bold leading-tight tracking-tight text-brand-dark sm:text-4xl lg:text-[48px]">
+          <h2 className="text-2xl font-bold leading-tight tracking-tight text-brand-dark sm:text-4xl lg:text-[48px]">
             From Planning to Reliable Installation
           </h2>
 
-
-          <p className="mx-auto mt-6 max-w-[750px] text-sm leading-7 text-brand-gray sm:text-base">
+          <p className="mx-auto mt-3 max-w-[700px] text-sm leading-6 text-brand-gray sm:mt-5 sm:text-base sm:leading-7">
             A structured approach ensures every project is properly planned,
             professionally installed and thoroughly tested.
           </p>
@@ -48,26 +47,26 @@ export default function ProjectWorkflow() {
 
         {/* Workflow Cards */}
         <div className="relative">
-          
-          <div className="absolute left-[12.5%] right-[12.5%] top-[48px] hidden h-px bg-brand-primary/30 lg:block" />
+          {/* Desktop Connecting Line */}
+          <div className="absolute left-[12.5%] right-[12.5%] top-[40px] hidden h-px bg-brand-primary/30 lg:block" />
 
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4 lg:gap-7">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4 lg:gap-6">
             {workflowSteps.map((step) => (
               <article
                 key={step.number}
-                className="relative min-h-[265px] rounded-md border border-brand-border bg-white px-6 pb-7 pt-6 transition-shadow duration-300 hover:shadow-md sm:px-7"
+                className="relative min-h-0 rounded-md border border-brand-border bg-white px-4 py-4 transition-shadow duration-300 hover:shadow-md sm:min-h-[235px] sm:px-5 sm:py-5 lg:min-h-[265px] lg:px-6 lg:py-6"
               >
                 {/* Step Number */}
-                <div className="relative z-10 mb-9 flex h-[66px] w-[66px] items-center justify-center rounded-full border-[4px] border-white bg-brand-primary text-lg font-bold text-white">
+                <div className="relative z-10 mb-4 flex h-11 w-11 items-center justify-center rounded-full border-[3px] border-white bg-brand-primary text-sm font-bold text-white sm:mb-6 sm:h-14 sm:w-14 sm:text-base lg:mb-8 lg:h-[66px] lg:w-[66px] lg:border-[4px] lg:text-lg">
                   {step.number}
                 </div>
 
                 {/* Step Content */}
-                <h3 className="mb-3 text-lg font-bold leading-snug text-brand-dark sm:text-xl">
+                <h3 className="mb-2 text-base font-bold leading-snug text-brand-dark sm:mb-3 sm:text-lg lg:text-xl">
                   {step.title}
                 </h3>
 
-                <p className="text-sm leading-6 text-brand-gray">
+                <p className="text-[13px] leading-5 text-brand-gray sm:text-sm sm:leading-6">
                   {step.description}
                 </p>
               </article>

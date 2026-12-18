@@ -4,6 +4,7 @@ import Aboutus from "../pages/public/Aboutus";
 import PublicLayout from "../layout/PublicLayout";
 import Services from "../pages/public/Services";
 import Appointments from "../pages/public/Appointments";
+import Projects from "../pages/projects/Projects";
 
 
 export default function Approutes() {
@@ -15,6 +16,7 @@ export default function Approutes() {
           <Route path="/about" element={<Aboutus />} />
           <Route path="/services" element={<Services/>} />
           <Route path="/appointments" element={<Appointments/>} />
+          <Route path="/projects" element={<Projects/>} />
         </Route>
       </Routes>
     </>

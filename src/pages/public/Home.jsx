@@ -2,6 +2,7 @@
 import HeroSlider from "../../components/public/Slider";
 import AboutPreview from "../home/Aboutpreview";
 import FAQSection from "../home/Faq";
+import ProjectsGallery from "../home/Gallery";
 import IndustriesSection from "../home/Industrysection";
 import InquirySection from "../home/Inquiry";
 import ProjectWorkflow from "../home/Projectworkflow";
@@ -19,9 +20,11 @@ export default function Home() {
       <IndustriesSection/>
       <AboutPreview/>
       <ProjectWorkflow/>
-      <FAQSection/>
-      <TestimonialsSection/>
       <InquirySection/>
+      <FAQSection/>
+      <ProjectsGallery/>
+      <TestimonialsSection/>
+
     </main>
   )
 }
