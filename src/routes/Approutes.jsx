@@ -3,6 +3,7 @@ import Home from "../pages/public/Home"
 import Aboutus from "../pages/public/Aboutus";
 import PublicLayout from "../layout/PublicLayout";
 import Services from "../pages/public/Services";
+import Appointments from "../pages/public/Appointments";
 
 
 export default function Approutes() {
@@ -13,6 +14,7 @@ export default function Approutes() {
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<Aboutus />} />
           <Route path="/services" element={<Services/>} />
+          <Route path="/appointments" element={<Appointments/>} />
         </Route>
       </Routes>
     </>
