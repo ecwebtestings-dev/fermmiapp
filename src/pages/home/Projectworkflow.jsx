@@ -55,7 +55,7 @@ export default function ProjectWorkflow() {
             {workflowSteps.map((step) => (
               <article
                 key={step.number}
-                className="relative min-h-[265px] rounded-lg border border-brand-border bg-white px-6 pb-7 pt-6 shadow-sm transition-shadow duration-300 hover:shadow-md sm:px-7"
+                className="relative min-h-[265px] rounded-md border border-brand-border bg-white px-6 pb-7 pt-6 transition-shadow duration-300 hover:shadow-md sm:px-7"
               >
                 {/* Step Number */}
                 <div className="relative z-10 mb-9 flex h-[66px] w-[66px] items-center justify-center rounded-full border-[4px] border-white bg-brand-primary text-lg font-bold text-white">

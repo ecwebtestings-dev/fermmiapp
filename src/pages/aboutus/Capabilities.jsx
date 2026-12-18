@@ -4,7 +4,7 @@ const capabilities = [
   {
     id: 1,
     number: "01",
-    title: "Technical Planning",
+    title: "TechnicalPlanning",
     description:
       "Understanding project requirements, assessing site conditions and planning practical electrical, security and IT solutions.",
     icon: Network,
@@ -20,7 +20,7 @@ const capabilities = [
   {
     id: 3,
     number: "03",
-    title: "System Integration & Testing",
+    title: "Integration & Testing",
     description:
       "Configuring connected devices, integrating system components and testing installations to ensure dependable operation.",
     icon: ShieldCheck,
@@ -36,6 +36,7 @@ const capabilities = [
 ];
 
 const IntegratedCapabilities = () => {
+  
   return (
     <section className="relative overflow-hidden bg-brand-dark py-20 sm:py-24 lg:py-28">
       {/* BACKGROUND DECORATION */}
@@ -43,19 +44,19 @@ const IntegratedCapabilities = () => {
 
       <div className="relative mx-auto w-full max-w-[1600px] px-6 sm:px-8 md:px-12 lg:px-16">
         {/* SECTION INTRODUCTION */}
-        <div className="mx-auto max-w-[900px] text-center">
-          <p className="mb-5 text-xs font-bold uppercase tracking-[0.2em] text-brand-primary-light sm:text-sm">
+        <div className="mx-auto max-w-[800px] text-center">
+          <p className="mb-5 text-xs uppercase tracking-[0.2em] text-brand-primary-light sm:text-sm">
             INTEGRATED CAPABILITIES
           </p>
 
-          <h2 className="text-3xl font-bold leading-[1.15] tracking-tight text-white sm:text-4xl lg:text-[56px]">
-            One team from planning to installation and support
+          <h2 className="text-3xl font-bold leading-[1.1] tracking-tight text-white sm:text-4xl lg:text-[45px]">
+            One team from engineering to field support
           </h2>
 
-          <p className="mx-auto mt-6 max-w-[800px] text-sm leading-7 text-slate-300 sm:text-base sm:leading-8">
-            We bring technical expertise, professional installation and
-            practical system integration together to deliver dependable
-            solutions for homes, businesses and industries.
+          <p className="mx-auto mt-6 max-w-[800px] text-sm leading-6 text-slate-300 sm:text-base sm:leading-8">
+            The most reliable security solution comes from connecting product
+            knowledge, production discipline and the customer's real operating
+            conditions.
           </p>
         </div>
 
@@ -67,7 +68,7 @@ const IntegratedCapabilities = () => {
             return (
               <div
                 key={capability.id}
-                className="group flex min-h-[300px] flex-col rounded-lg border border-white/10 bg-white/[0.06] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-brand-primary/40 hover:bg-white/[0.09] sm:p-7"
+                className="group flex min-h-[300px] flex-col rounded-md border border-white/10 bg-white/[0.06] p-6 transition-all duration-300  hover:border-brand-primary/40 hover:bg-white/[0.09] sm:p-6"
               >
                 {/* ICON AND NUMBER */}
                 <div className="mb-8 flex items-center justify-between">
@@ -81,12 +82,12 @@ const IntegratedCapabilities = () => {
                 </div>
 
                 {/* TITLE */}
-                <h3 className="text-lg font-bold leading-snug text-white sm:text-xl">
+                <h3 className="text-md font-bold leading-snug text-white sm:text-lg">
                   {capability.title}
                 </h3>
 
                 {/* DESCRIPTION */}
-                <p className="mt-5 text-sm leading-7 text-slate-300 sm:text-[15px] sm:leading-8">
+                <p className="mt-5 text-sm leading-5 text-slate-300 sm:text-sm sm:leading-6">
                   {capability.description}
                 </p>
               </div>

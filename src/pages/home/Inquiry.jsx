@@ -55,14 +55,14 @@ export default function InquirySection() {
             Need a custom security solution?
           </h2>
 
-          <p className="mt-5 max-w-[540px] text-sm leading-6 text-slate-300 sm:text-base">
+          <p className="mt-5 max-w-[540px] text-sm leading-6 text-slate-400">
             Tell us about your project, requirements or technical needs. Our
             team is ready to help you find the right electrical, security or IT
             solution.
           </p>
 
           {/* Inquiry Highlights */}
-          <div className="mt-8 grid grid-cols-3 gap-2.5 sm:gap-3 lg:mt-10">
+          <div className="hidden sm:flex mt-8 grid grid-cols-3 gap-2.5 sm:gap-3 lg:mt-10">
             {inquiryHighlights.map((item) => (
               <div
                 key={item.title}

@@ -34,7 +34,7 @@ const CompanyValuesSection = () => {
             WHAT GUIDES US
           </p>
 
-          <h2 className="text-3xl font-bold leading-[1.15] tracking-tight text-brand-dark sm:text-4xl lg:text-[56px]">
+          <h2 className="text-3xl font-bold leading-[1.15] tracking-tight text-brand-dark sm:text-4xl lg:text-[45px]">
             Driven by precision, guided by purpose.
           </h2>
 
@@ -53,26 +53,26 @@ const CompanyValuesSection = () => {
             return (
               <div
                 key={value.id}
-                className="min-h-[320px] rounded-lg border border-brand-border bg-white p-7 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md sm:p-9"
+                className="min-h-[250px] rounded-md border border-brand-border bg-white p-5 sm:p-5"
               >
                 {/* ICON */}
                 <div
-                  className={`mb-9 flex h-16 w-16 items-center justify-center rounded-full ${
+                  className={`mb-9 flex h-10 w-10 items-center justify-center rounded-full ${
                     index === 1
                       ? "bg-brand-primary text-white"
                       : "bg-brand-primary-soft text-brand-primary"
                   }`}
                 >
-                  <Icon size={29} strokeWidth={1.9} />
+                  <Icon size={25} strokeWidth={1.9} />
                 </div>
 
                 {/* TITLE */}
-                <h3 className="text-xl font-bold tracking-tight text-brand-dark sm:text-2xl">
+                <h3 className="text-xl font-bold tracking-tight text-brand-dark sm:text-xl">
                   {value.title}
                 </h3>
 
                 {/* DESCRIPTION */}
-                <p className="mt-5 text-sm leading-7 text-brand-gray sm:text-base sm:leading-[1.9]">
+                <p className="mt-5 text-sm leading-5 text-brand-gray sm:text-base sm:leading-6">
                   {value.description}
                 </p>
               </div>

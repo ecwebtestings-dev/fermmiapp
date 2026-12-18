@@ -84,7 +84,7 @@ export default function Footer() {
               </span>
             </a>
 
-            <p className="max-w-[300px] text-sm leading-5 text-slate-300">
+            <p className="max-w-[300px] text-sm leading-5 text-slate-400">
               Delivering dependable electrical, security and IT solutions for
               homes, businesses and industries.
             </p>
@@ -139,7 +139,7 @@ export default function Footer() {
                   <li key={link.label}>
                     <a
                       href={link.href}
-                      className="group inline-flex items-center gap-1 text-sm text-slate-300 transition-colors duration-200 hover:text-brand-primary-light"
+                      className="group inline-flex items-center gap-1 text-sm text-slate-400 transition-colors duration-200 hover:text-brand-primary-light"
                     >
                       {link.label}
 

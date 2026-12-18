@@ -55,14 +55,14 @@ export default function WhyChooseUs() {
             Why Choose Fermi
           </p>
 
-          <h2 className="max-w-[650px] text-4xl font-bold leading-[1.12] tracking-tight text-white sm:text-5xl lg:text-[58px]">
+          <h2 className="max-w-[650px] text-4xl font-bold leading-[1.12] tracking-tight text-white sm:text-5xl lg:text-[50px]">
             Engineering solutions built around your needs.
           </h2>
 
-          <p className="mt-7 max-w-[560px] text-sm leading-7 text-slate-300 sm:text-base sm:leading-8">
+          <p className="mt-7 max-w-[560px] text-sm leading-6 text-slate-400 sm:text-base">
             Successful installations require more than equipment. They require
             proper planning, technical expertise and attention to detail. Fermi
-            brings electrical, security and IT solutions together through
+            brings this solutions together through
             carefully planned installation and support.
           </p>
 
@@ -75,7 +75,7 @@ export default function WhyChooseUs() {
                   index !== 2 ? "border-r border-white/10" : ""
                 }`}
               >
-                <h3 className="text-lg font-bold tracking-tight text-white sm:text-2xl lg:text-3xl">
+                <h3 className="text-lg font-bold tracking-tight text-white sm:text-2xl">
                   {item.value}
                 </h3>
 
@@ -101,11 +101,11 @@ export default function WhyChooseUs() {
                   <Icon size={23} strokeWidth={1.8} />
                 </div>
 
-                <h3 className="mb-3 text-lg font-bold leading-snug text-white sm:text-xl">
+                <h3 className="mb-3 text-lg font-bold leading-snug text-white sm:text-lg">
                   {reason.title}
                 </h3>
 
-                <p className="text-sm leading-6 text-slate-300">
+                <p className="text-sm leading-5 text-slate-400">
                   {reason.description}
                 </p>
               </article>

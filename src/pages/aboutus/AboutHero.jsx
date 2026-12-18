@@ -20,7 +20,7 @@ const AboutHero = () => {
       <div className="mx-auto w-full max-w-[1600px] px-6 py-24 sm:px-10 lg:px-16 xl:px-20">
         <div className="max-w-[1200px]">
           {/* Eyebrow */}
-          <p className="mb-2 text-xs font-bold uppercase tracking-[0.22em] text-brand-primary-light sm:text-sm">
+          <p className="mb-2 text-xs uppercase tracking-[0.22em] text-brand-primary-light sm:text-sm">
             About Fermi
           </p>
 
@@ -30,7 +30,7 @@ const AboutHero = () => {
           </h1>
 
           {/* Description */}
-          <p className="mt-5 max-w-[650px] text-sm leading-5 text-slate-300 sm:text-lg sm:leading-6">
+          <p className="mt-5 max-w-[650px] text-sm leading-5 text-slate-400 sm:text-lg sm:leading-6">
             FERMI combines precision engineering, practical application
             knowledge and strict manufacturing discipline to support industrial
             ,commercial and domestic projects around the uganda.

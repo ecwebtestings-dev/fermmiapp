@@ -57,13 +57,13 @@ export default function AboutPreview() {
             Your Trusted Partner In Security Solutions
           </h2>
 
-          <p className="mt-5 text-sm leading-[1.65] text-slate-200">
+          <p className="mt-5 text-sm leading-[1.65] text-slate-300">
             With over 5+ years of experience in provifing security, FERMI is
             committed to delivering innovative, high-quality security,electrical
             and other IT solutions to customers countrywide.
           </p>
 
-          <p className="mt-3 text-sm leading-[1.65] text-slate-200">
+          <p className="mt-3 text-sm leading-[1.65] text-slate-300">
             We combine advanced technologies, rigorous quality control, and
             customer-focused service to help you stay ahead in a rapidly
             changing world. 
