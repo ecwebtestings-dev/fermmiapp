@@ -25,7 +25,7 @@ const AboutHero = () => {
           </p>
 
           {/* Main Heading */}
-          <h1 className="max-w-[800px] font-semibold text-4xl leading-[1.12] tracking-tight text-white sm:text-5xl md:text-6xl lg:text-[56px]">
+          <h1 className="max-w-[800px] font-semibold font-arial text-4xl leading-14 tracking-tight text-white sm:text-5xl md:text-6xl lg:text-[56px]">
             A trusted partner in security technology.
           </h1>
 

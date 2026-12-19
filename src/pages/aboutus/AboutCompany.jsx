@@ -1,4 +1,5 @@
 import { UsersRound, Globe, Layers3, Building2 } from "lucide-react";
+import Images from "../../assets/images";
 
 const companyFeatures = [
   {
@@ -31,11 +32,10 @@ const AboutCompanySection = () => {
   return (
     <section className="bg-white py-16 sm:py-20 lg:py-24">
       <div className="mx-auto grid w-full max-w-[1600px] grid-cols-1 items-center gap-10 px-6 sm:px-8 md:px-12 lg:grid-cols-2 lg:gap-12 lg:px-16">
-        {/* LEFT: IMAGE PANEL */}
         <div className="relative min-h-[400px] overflow-hidden rounded-lg sm:min-h-[480px] lg:min-h-[500px]">
           {/* Background Image */}
           <img
-            src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=1400&q=90"
+            src={Images.ManAtWork2}
             alt="Electrical engineering and technical installation work"
             className="absolute inset-0 h-full w-full object-cover"
           />
@@ -68,7 +68,7 @@ const AboutCompanySection = () => {
           </h2>
 
           {/* Description */}
-          <div className="mt-6 space-y-4 text-sm leading-5 text-brand-gray sm:text-base sm:leading-6">
+          <div className="mt-6 space-y-4 text-sm leading-5 text-brand-gray sm:leading-6">
             <p>
               For over 5 years Fermi has been providing electrical, security and
               information technology services for residential, commercial and
