@@ -1,5 +1,5 @@
-import { useEffect, useState } from "react";
 
+import { useEffect, useState } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 
 // HERO SLIDES
@@ -31,7 +31,7 @@ const heroSlides = [
   {
     id: 3,
     badge: "INFORMATION TECHNOLOGY SOLUTIONS",
-    title: "Building Connections.",
+    title: "Building Connections,",
     highlight: "Enabling Possibilities.",
     description:
       "Reliable networking, structured cabling and IT infrastructure solutions that keep your systems connected and working efficiently.",
@@ -42,21 +42,19 @@ const heroSlides = [
   },
 ];
 
-// COMMON COMPANY STATISTICS
+// COMPANY STATISTICS
 const companyStatistics = ["5+ YEARS", "10+ CITIES", "1,000+ MODELS"];
 
 function HeroSlider() {
   const [activeSlide, setActiveSlide] = useState(0);
 
-  // NEXT SLIDE
   const nextSlide = () => {
     setActiveSlide((current) => (current + 1) % heroSlides.length);
   };
 
-  // PREVIOUS SLIDE
   const previousSlide = () => {
     setActiveSlide(
-      (current) => (current - 1 + heroSlides.length) % heroSlides.length,
+      (current) => (current - 1 + heroSlides.length) % heroSlides.length
     );
   };
 
@@ -70,7 +68,8 @@ function HeroSlider() {
   }, []);
 
   return (
-    <section className="relative isolate h-[100svh] min-h-[700px] max-h-[900px] w-full min-w-0 overflow-hidden bg-brand-dark text-white">
+    <section className="relative isolate h-[620px] min-h-[560px] max-h-[760px] w-full min-w-0 overflow-hidden bg-brand-dark text-white sm:h-[680px] lg:h-[720px]">
+
       {/* SLIDE TRACK */}
       <div
         className="flex h-full w-full min-w-0 transition-transform duration-700 ease-in-out"
@@ -90,33 +89,33 @@ function HeroSlider() {
             <div className="absolute inset-0 bg-brand-dark/75" />
 
             {/* SLIDE CONTENT */}
-            <div className="relative z-10 mx-auto flex h-full w-full max-w-[1600px] items-center px-6 pb-24 pt-28 sm:px-8 md:px-12 lg:px-16">
-              <div className="w-full max-w-[850px]">
+            <div className="relative z-10 mx-auto flex h-full w-full max-w-[1200px] items-center px-6 pb-14 pt-10 sm:px-8 md:px-10 lg:px-10">
+              <div className="w-full max-w-[800px]">
+
                 {/* BADGE */}
-                <div className="mb-6 inline-flex max-w-full border border-brand-primary/40 bg-brand-dark-secondary/80 px-3 py-2 sm:mb-8 sm:px-4 sm:py-2.5">
-                  <span className="text-[10px] font-bold tracking-[0.14em] text-brand-primary-light sm:text-xs md:text-sm">
+                <div className="mb-6 inline-flex max-w-full border border-brand-primary/40 bg-brand-dark-secondary/80 px-3 py-1.5 sm:mb-6 sm:px-4">
+                  <span className="text-[10px] font-semibold tracking-[0.12em] text-brand-primary-light sm:text-xs">
                     {slide.badge}
                   </span>
                 </div>
 
                 {/* HEADLINE */}
-                <h1 className="texy-font-oswald mb-6 max-w-[850px] text-[40px] font-bold leading-[1.12] tracking-tight text-white sm:text-5xl md:text-6xl lg:text-[56px]">
+                <h1 className="mb-6 max-w-[800px] font-arial text-[36px] font-bold leading-[1.05] tracking-tight text-white sm:text-5xl md:text-6xl lg:text-[60px]">
                   <span className="block">{slide.title}</span>
-
-                  <span className="block">{slide.highlight}</span>
+                  <span className="block font-light">{slide.highlight}</span>
                 </h1>
 
                 {/* DESCRIPTION */}
-                <p className="mb-7 max-w-[650px] text-[15px] font-normal leading-7 text-slate-300 sm:text-base sm:leading-8 md:text-lg md:leading-9">
+                <p className="mb-6 max-w-[600px] text-sm font-normal leading-5 text-white sm:text-base sm:leading-6 md:text-lg">
                   {slide.description}
                 </p>
 
                 {/* COMPANY STATISTICS */}
-                <div className="mb-8 flex flex-wrap items-center gap-x-7 gap-y-3 sm:gap-x-9">
+                <div className="mb-6 flex flex-wrap items-center gap-x-5 gap-y-2 sm:gap-x-7">
                   {companyStatistics.map((stat) => (
                     <span
                       key={stat}
-                      className="text-[10px] font-bold tracking-[0.12em] text-slate-300 sm:text-xs md:text-sm"
+                      className="text-[10px] font-semibold tracking-[0.1em] text-slate-300 sm:text-xs"
                     >
                       {stat}
                     </span>
@@ -126,10 +125,10 @@ function HeroSlider() {
                 {/* CALL TO ACTION */}
                 <a
                   href={slide.buttonLink}
-                  className="inline-flex items-center gap-4 rounded-sm bg-brand-primary px-5 py-3.5 text-xs font-semibold text-white hover:bg-brand-primary-dark sm:px-6 sm:py-4 sm:text-sm"
+                  className="inline-flex items-center gap-2.5 rounded-sm bg-brand-primary px-4 py-3 text-xs font-semibold text-white transition-colors hover:bg-brand-primary-dark sm:px-5 sm:py-3.5 sm:text-sm"
                 >
                   {slide.buttonText}
-                  <ArrowUpRight size={18} />
+                  <ArrowUpRight size={17} />
                 </a>
               </div>
             </div>
@@ -137,16 +136,14 @@ function HeroSlider() {
         ))}
       </div>
 
-      {/* SLIDE NAVIGATION ARROWS */}
-
       {/* PREVIOUS */}
       <button
         type="button"
         onClick={previousSlide}
         aria-label="Previous slide"
-        className="absolute left-3 top-1/2 z-30 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/25 bg-brand-dark/60 text-white transition-colors hover:border-brand-primary hover:bg-brand-primary sm:left-5 sm:h-12 sm:w-12 md:left-10 md:h-14 md:w-14"
+        className="absolute left-3 top-1/2 z-30 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-white/25 bg-brand-dark/60 text-white transition-colors hover:border-brand-primary hover:bg-brand-primary sm:left-5 sm:h-11 sm:w-11 md:left-8 md:h-12 md:w-12"
       >
-        <ArrowLeft size={20} />
+        <ArrowLeft size={19} />
       </button>
 
       {/* NEXT */}
@@ -154,20 +151,20 @@ function HeroSlider() {
         type="button"
         onClick={nextSlide}
         aria-label="Next slide"
-        className="absolute right-3 top-1/2 z-30 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/25 bg-brand-dark/60 text-white transition-colors hover:border-brand-primary hover:bg-brand-primary sm:right-5 sm:h-12 sm:w-12 md:right-10 md:h-14 md:w-14"
+        className="absolute right-3 top-1/2 z-30 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-white/25 bg-brand-dark/60 text-white transition-colors hover:border-brand-primary hover:bg-brand-primary sm:right-5 sm:h-11 sm:w-11 md:right-8 md:h-12 md:w-12"
       >
-        <ArrowRight size={20} />
+        <ArrowRight size={19} />
       </button>
 
       {/* SLIDE INDICATORS */}
-      <div className="absolute bottom-8 left-6 z-30 flex items-center gap-4 sm:left-8 md:bottom-10 md:left-12 lg:left-16">
-        {/* CURRENT SLIDE */}
-        <span className="text-xs font-bold text-brand-primary-light sm:text-sm">
+      <div className="absolute bottom-7 left-6 z-30 flex items-center gap-3 sm:left-8 md:left-12 lg:left-16">
+
+        <span className="text-xs font-bold text-brand-primary-light">
           {String(activeSlide + 1).padStart(2, "0")}
         </span>
 
         {/* DOTS */}
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-2">
           {heroSlides.map((slide, index) => (
             <button
               key={slide.id}
@@ -177,15 +174,14 @@ function HeroSlider() {
               aria-current={activeSlide === index ? "true" : undefined}
               className={`h-2 rounded-full transition-all duration-300 ${
                 activeSlide === index
-                  ? "w-10 bg-brand-primary"
+                  ? "w-8 bg-brand-primary"
                   : "w-2 bg-white/50 hover:bg-white"
               }`}
             />
           ))}
         </div>
 
-        {/* TOTAL SLIDES */}
-        <span className="text-xs font-semibold text-slate-400 sm:text-sm">
+        <span className="text-xs font-semibold text-slate-400">
           {String(heroSlides.length).padStart(2, "0")}
         </span>
       </div>

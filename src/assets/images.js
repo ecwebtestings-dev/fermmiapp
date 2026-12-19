@@ -26,6 +26,7 @@ import wallcameras from "../assets/wallcameras.jpg";
 import FenceAndLights from "../assets/FenceAndLights.jpeg";
 import EntrancScanner from "../assets/EntrancScanner.jpeg";
 import ElectricFenca from "../assets/ElectricFenca.jpg";
+import favicon from "../assets/favicon.png";
 
 
 
@@ -58,7 +59,8 @@ const Images = {
   wallcameras,
   FenceAndLights,
   ElectricFenca,
-  EntrancScanner
+  EntrancScanner,
+  favicon,
 };
 
 export default Images;

@@ -35,17 +35,19 @@ function Header() {
 
   return (
     <header
-      className={`fixed left-0 right-0 top-0 z-50 transition-colors duration-300 ${
-        scrolled ? "bg-white shadow-md" : "bg-transparent"
+      className={`fixed left-0 right-0 top-0 z-50 border-b transition-all duration-300 ${
+        scrolled
+          ? "border-brand-border bg-white shadow-sm"
+          : "border-white/10 bg-brand-dark/40 shadow-lg backdrop-blur-xl backdrop-saturate-150"
       }`}
     >
-      <div className="mx-auto flex h-[82px] max-w-[1600px] items-center justify-between px-5 sm:px-8 md:px-12 lg:px-16">
+      <div className="mx-auto flex h-[70px] max-w-[1400px] items-center justify-between px-5 sm:px-8 md:px-12 lg:px-16">
         {/* LOGO */}
         <a href="/" className="flex shrink-0 items-center gap-3">
           <img
-            src={Images.logo2}
+            src={Images.favicon}
             alt="Fermi Logo"
-            className="h-11 w-auto object-contain"
+            className="h-10 w-auto object-contain"
           />
 
           <span
@@ -53,10 +55,10 @@ function Header() {
               scrolled ? "text-brand-dark" : "text-white"
             }`}
           >
-            <span className="text-xl font-bold tracking-wide">FERMI</span>
+            <span className="text-lg font-bold tracking-wide">FERMI</span>
 
-            <span className="text-[10px] font-medium tracking-wider">
-              PROFESSIONAL IT SOLUTIONS
+            <span className="text-[8px] font-medium tracking-wider">
+              SECURITY & IT SOLUTIONS
             </span>
           </span>
         </a>
