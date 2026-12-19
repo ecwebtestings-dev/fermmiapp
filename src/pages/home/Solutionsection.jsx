@@ -1,3 +1,4 @@
+
 import { ShieldCheck, Clock3, Sun, Headset, ArrowRight } from "lucide-react";
 
 import Images from "../../assets/images";
@@ -7,28 +8,28 @@ const solutions = [
     id: 1,
     title: "CCTV Surveillance",
     description: "Camera installation for property monitoring and protection.",
-    image: Images.cctvcamera,
+    image: Images.cctvMonitor,
     alt: "Installed CCTV surveillance camera",
   },
   {
     id: 2,
     title: "Fire Detection & Alarms",
     description: "Early fire detection and emergency warning systems.",
-    image: Images.firealarm,
+    image: Images.controlpanel,
     alt: "Fire detection and alarm installation",
   },
   {
     id: 3,
     title: "Access Control Systems",
     description: "Secure entry using biometric and electronic technologies.",
-    image: Images.smartdoor,
+    image: Images.AutomatedSmartDoor,
     alt: "Electronic access control installation",
   },
   {
     id: 4,
     title: "Intruder Alarm Systems",
     description: "Intrusion detection systems for improved property security.",
-    image: Images.firealarm,
+    image: Images.Intruderalarms,
     alt: "Intruder alarm system",
   },
   {
@@ -36,14 +37,14 @@ const solutions = [
     title: "Network Infrastructure",
     description:
       "Structured cabling and reliable network connectivity installations.",
-    image: Images.netrag,
+    image: Images.WorkingRank,
     alt: "Network infrastructure installation",
   },
   {
     id: 6,
-    title: "Smart Building Systems",
+    title: "Elevator & Escalator Systems",
     description: "Integrated automation for convenient building management.",
-    image: Images.cctvcamera,
+    image: Images.Lifts,
     alt: "Smart building automation system",
   },
 ];
@@ -76,14 +77,14 @@ const benefits = [
 ];
 
 export default function SolutionsSection() {
-  // Duplicate the cards to create a seamless marquee loop.
   const marqueeSolutions = [...solutions, ...solutions];
 
   return (
     <section className="overflow-hidden bg-brand-light px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
       <div className="mx-auto max-w-[1600px]">
-        {/* Section Heading */}
-        <div className="mb-12 text-center sm:mb-14">
+
+        {/* SECTION HEADING */}
+        <div className="mb-10 text-center sm:mb-12">
           <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-brand-primary sm:text-sm">
             Our Solutions
           </p>
@@ -99,7 +100,18 @@ export default function SolutionsSection() {
           </p>
         </div>
 
-        {/* Moving Solutions Marquee */}
+        {/* VIEW ALL SERVICES - LEFT ALIGNED */}
+        <div className="mb-5 flex justify-start">
+          <a
+            href="/services"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-brand-primary transition-colors duration-300 hover:text-brand-primary-dark"
+          >
+            View All Services
+            <ArrowRight size={18} />
+          </a>
+        </div>
+
+        {/* MOVING SOLUTIONS MARQUEE */}
         <div className="solutions-marquee relative w-full overflow-hidden">
           <div className="solutions-track flex w-max gap-5">
             {marqueeSolutions.map((solution, index) => (
@@ -131,18 +143,7 @@ export default function SolutionsSection() {
           </div>
         </div>
 
-        {/* View All Services */}
-        <div className="mt-9 flex justify-center">
-          <a
-            href="/services"
-            className="inline-flex items-center gap-3 rounded-sm bg-brand-primary px-6 py-3 text-sm font-semibold text-white transition-colors duration-300 hover:bg-brand-primary-dark"
-          >
-            View All Services
-            <ArrowRight size={18} />
-          </a>
-        </div>
-
-        {/* Benefits Strip */}
+        {/* BENEFITS STRIP */}
         <div className="mt-12 grid grid-cols-1 overflow-hidden rounded-lg bg-brand-primary sm:grid-cols-2 lg:mt-14 lg:grid-cols-4">
           {benefits.map((benefit, index) => {
             const Icon = benefit.icon;
@@ -177,6 +178,7 @@ export default function SolutionsSection() {
             );
           })}
         </div>
+
       </div>
     </section>
   );

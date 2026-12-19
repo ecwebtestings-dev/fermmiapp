@@ -1,6 +1,7 @@
 
 import { useEffect, useState } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
+import Images from "../../assets/images";
 
 // HERO SLIDES
 const heroSlides = [
@@ -13,8 +14,7 @@ const heroSlides = [
       "Professional electrical installations, maintenance and repair services designed to deliver safe and dependable power solutions.",
     buttonText: "Explore Our Services",
     buttonLink: "/services",
-    image:
-      "https://images.unsplash.com/photo-1621905251918-48416bd8575a?auto=format&fit=crop&w=2000&q=90",
+    image: `${Images.networks}`,
   },
   {
     id: 2,
@@ -25,8 +25,7 @@ const heroSlides = [
       "Modern CCTV surveillance, access control and security systems designed to protect your property, people and valuable assets.",
     buttonText: "Explore Security Solutions",
     buttonLink: "/services",
-    image:
-      "https://images.unsplash.com/photo-1558008258-3256797b43f3?auto=format&fit=crop&w=2000&q=90",
+    image: `${Images.cctvMonitor}`,
   },
   {
     id: 3,
@@ -43,7 +42,7 @@ const heroSlides = [
 ];
 
 // COMPANY STATISTICS
-const companyStatistics = ["5+ YEARS", "10+ CITIES", "1,000+ MODELS"];
+const companyStatistics = ["5+ YEARS", "10+ CITIES", "400+ CLIENTS"];
 
 function HeroSlider() {
   const [activeSlide, setActiveSlide] = useState(0);
@@ -68,8 +67,7 @@ function HeroSlider() {
   }, []);
 
   return (
-    <section className="relative isolate h-[620px] min-h-[560px] max-h-[760px] w-full min-w-0 overflow-hidden bg-brand-dark text-white sm:h-[680px] lg:h-[720px]">
-
+    <section className="relative isolate h-[620px] min-h-[560px] max-h-[760px] w-full min-w-0 overflow-hidden bg-brand-dark text-white sm:h-[680px] lg:h-[100svh] lg:min-h-0 lg:max-h-[100svh]">
       {/* SLIDE TRACK */}
       <div
         className="flex h-full w-full min-w-0 transition-transform duration-700 ease-in-out"
@@ -91,7 +89,6 @@ function HeroSlider() {
             {/* SLIDE CONTENT */}
             <div className="relative z-10 mx-auto flex h-full w-full max-w-[1200px] items-center px-6 pb-14 pt-10 sm:px-8 md:px-10 lg:px-10">
               <div className="w-full max-w-[800px]">
-
                 {/* BADGE */}
                 <div className="mb-6 inline-flex max-w-full border border-brand-primary/40 bg-brand-dark-secondary/80 px-3 py-1.5 sm:mb-6 sm:px-4">
                   <span className="text-[10px] font-semibold tracking-[0.12em] text-brand-primary-light sm:text-xs">
@@ -141,7 +138,7 @@ function HeroSlider() {
         type="button"
         onClick={previousSlide}
         aria-label="Previous slide"
-        className="absolute left-3 top-1/2 z-30 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-white/25 bg-brand-dark/60 text-white transition-colors hover:border-brand-primary hover:bg-brand-primary sm:left-5 sm:h-11 sm:w-11 md:left-8 md:h-12 md:w-12"
+        className="absolute left-3 top-1/2 z-30 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-white/25 bg-brand-dark/60 text-white/50 transition-colors hover:border-brand-primary hover:bg-brand-primary sm:left-5 sm:h-11 sm:w-11 md:left-8 md:h-12 md:w-12"
       >
         <ArrowLeft size={19} />
       </button>
@@ -157,8 +154,7 @@ function HeroSlider() {
       </button>
 
       {/* SLIDE INDICATORS */}
-      <div className="absolute bottom-7 left-6 z-30 flex items-center gap-3 sm:left-8 md:left-12 lg:left-16">
-
+      <div className="absolute bottom-5 left-1/2 z-30 flex -translate-x-1/2 items-center gap-3">
         <span className="text-xs font-bold text-brand-primary-light">
           {String(activeSlide + 1).padStart(2, "0")}
         </span>

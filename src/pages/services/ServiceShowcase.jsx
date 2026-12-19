@@ -14,13 +14,16 @@ import {
   ChevronRight,
 } from "lucide-react";
 
+import Images from "../../assets/images";
+
 // SERVICE CATEGORIES
 const serviceCategories = [
   {
     id: "security",
     title: "Security",
     icon: Camera,
-    description: "Improve property security with artificial eyes.",
+    description:
+      "Improve property security with professionally installed surveillance and monitoring systems.",
     services: [
       "CCTV Camera Installation",
       "Electric Fence Installation",
@@ -32,44 +35,42 @@ const serviceCategories = [
       "Perimeter security",
       "Vehicle tracking",
     ],
-    image:
-      "https://images.unsplash.com/photo-1557597774-9d273605dfa9?auto=format&fit=crop&w=1400&q=90",
+    image: Images.securitycameras,
   },
   {
     id: "access",
     title: "Access Control",
     icon: Fingerprint,
     description:
-      "Control entry to buildings and properties through our systems.",
+      "Control entry to buildings and properties through reliable access control systems.",
     services: ["Fingerprint Access Control", "Automatic Gate Installation"],
     features: [
       "Biometric access systems",
       "Automated gate systems",
       "Controlled entry solutions",
     ],
-    image:
-      "https://images.unsplash.com/photo-1558002038-1055907df827?auto=format&fit=crop&w=1400&q=90",
+    image: Images.AutomatedSmartDoor,
   },
   {
     id: "fire",
     title: "Fire Detection",
     icon: Flame,
-    description: "Protect property with fire detection and alarm systems.",
+    description:
+      "Protect people and property with fire detection and alarm systems.",
     services: ["Fire Alarm System Installation"],
     features: [
       "Fire alarm installation",
       "Fire detection systems",
       "Building safety systems",
     ],
-    image:
-      "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1400&q=90",
+    image: Images.Firesmokesensor,
   },
   {
     id: "electrical",
     title: "Electrical",
     icon: Lightbulb,
     description:
-      "Provide practical lighting installations for workspaces and homes.",
+      "Improve visibility and functionality through practical lighting installations.",
     services: [
       "Office Lighting Installation",
       "Compound Lighting Installation",
@@ -80,21 +81,21 @@ const serviceCategories = [
   },
   {
     id: "climate",
-    title: "Climate/Water",
+    title: "AC & Water Heaters",
     icon: ThermometerSun,
-    description: "Improve indoor comfort through AC and water heaters.",
+    description:
+      "Improve indoor comfort through air conditioning and water heater installations.",
     services: ["Air Conditioning Installation", "Water Heater Installation"],
     features: [
       "Air conditioning systems",
       "Water heater installation",
       "Indoor comfort solutions",
     ],
-    image:
-      "https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=1400&q=90",
+    image: Images.Ac,
   },
   {
     id: "networking",
-    title: "Networking SetUp",
+    title: "Networking Setup",
     icon: Network,
     description:
       "Connect offices and facilities through structured network installations.",
@@ -104,37 +105,35 @@ const serviceCategories = [
       "Structured connectivity",
       "Office networking",
     ],
-    image:
-      "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1400&q=90",
+    image: Images.Technician,
   },
   {
     id: "transport",
-    title: "Elevators/Escalators",
+    title: "Elevators & Escalators",
     icon: Building2,
-    description: "Installation services for vertical transportation systems.",
+    description:
+      "Installation services for vertical transportation systems in buildings.",
     services: ["Elevator Installation", "Escalator Installation"],
     features: [
       "Elevator installation",
       "Escalator installation",
       "Building transportation systems",
     ],
-    image:
-      "https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=1400&q=90",
+    image: Images.Lifts,
   },
   {
     id: "energy",
     title: "Energy Solutions",
     icon: Sun,
     description:
-      "Make use of solar energy through installed solar panel systems.",
+      "Make use of solar energy through professionally installed solar panel systems.",
     services: ["Solar Panel Installation"],
     features: [
       "Solar panel installation",
       "Solar energy systems",
       "Solar system integration",
     ],
-    image:
-      "https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1400&q=90",
+    image: Images.compoundcctv,
   },
 ];
 
@@ -152,17 +151,17 @@ const ServicesShowcase = () => {
   );
 
   return (
-    <section className="bg-white py-8 sm:py-10 lg:py-12">
-      <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8">
+    <section className="bg-white py-10 sm:py-12 lg:py-14">
+      <div className="mx-auto w-full max-w-[1400px] px-4 sm:px-6 lg:px-8">
         {/* SECTION LABEL */}
-        <div className="mb-5 text-center">
-          <p className="text-[11px] uppercase tracking-[0.22em] text-brand-primary sm:text-xs font-bold">
+        <div className="mb-6 text-center sm:mb-8">
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand-primary">
             Explore by Service
           </p>
         </div>
 
         {/* CATEGORY TABS */}
-        <div className="mb-4 overflow-x-auto hide-scrollbar border-b border-brand-border">
+        <div className="mb-5 overflow-x-auto border-b border-brand-border hide-scrollbar">
           <div className="flex min-w-max items-stretch justify-between gap-1">
             {serviceCategories.map((category) => {
               const Icon = category.icon;
@@ -173,16 +172,17 @@ const ServicesShowcase = () => {
                   key={category.id}
                   type="button"
                   onClick={() => setActiveCategory(category.id)}
-                  className={`group relative flex min-w-[115px] flex-1 flex-col items-center justify-center gap-1.5 px-2 pb-3 pt-1.5 text-center transition-colors sm:min-w-[130px] ${
+                  aria-pressed={isActive}
+                  className={`group relative flex min-w-[110px] flex-1 flex-col items-center justify-center gap-2 px-3 pb-3 pt-2 text-center transition-colors sm:min-w-[125px] ${
                     isActive
                       ? "text-brand-primary"
-                      : "text-slate-700 hover:text-brand-primary"
+                      : "text-slate-600 hover:text-brand-primary"
                   }`}
                 >
                   <Icon
-                    size={25}
+                    size={24}
                     strokeWidth={1.8}
-                    className="transition-transform"
+                    className="transition-transform duration-300 group-hover:-translate-y-0.5"
                   />
 
                   <span className="text-xs font-semibold sm:text-sm">
@@ -199,10 +199,10 @@ const ServicesShowcase = () => {
         </div>
 
         {/* MAIN SHOWCASE */}
-        <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 lg:gap-5">
           {/* FEATURED SERVICE */}
-          <div className="relative flex min-h-[440px] flex-col justify-end overflow-hidden bg-brand-dark sm:min-h-[480px] lg:min-h-[520px]">
-            {/* BACKGROUND IMAGE */}
+          <div className="relative flex min-h-[400px] flex-col justify-end overflow-hidden bg-brand-dark sm:min-h-[460px] lg:min-h-[540px]">
+            {/* FEATURED IMAGE */}
             <img
               key={activeService.id}
               src={activeService.image}
@@ -211,31 +211,32 @@ const ServicesShowcase = () => {
             />
 
             {/* IMAGE OVERLAY */}
-            <div className="absolute inset-0 bg-gradient-to-t from-brand-dark via-brand-dark/70 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-brand-dark via-brand-dark/75 to-brand-dark/10" />
 
             {/* FEATURED CONTENT */}
-            <div className="relative z-10 p-5 text-white sm:p-6 lg:p-7">
-              <div className="mb-3 flex h-9 w-9 items-center justify-center rounded-md border border-white/20 bg-white/10">
-                <ActiveIcon size={19} />
+            <div className="relative z-10 p-5 text-white sm:p-7 lg:p-8">
+              {/* SERVICE ICON */}
+              <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-md border border-white/20 bg-white/10">
+                <ActiveIcon size={21} strokeWidth={1.8} />
               </div>
 
-              <h2 className="max-w-lg text-2xl font-bold leading-tight sm:text-3xl">
+              <h2 className="max-w-lg text-2xl font-bold leading-tight sm:text-3xl lg:text-4xl">
                 {activeService.title}
               </h2>
 
-              <p className="mt-3 max-w-xl text-sm leading-6 text-slate-300">
+              <p className="mt-3 max-w-xl text-sm leading-6 text-slate-200 sm:text-base">
                 {activeService.description}
               </p>
 
               {/* FEATURE TAGS */}
-              <div className="mt-4 flex flex-wrap gap-2">
+              <div className="mt-5 flex flex-wrap gap-2">
                 {activeService.features.map((feature) => (
                   <span
                     key={feature}
-                    className="inline-flex items-center gap-1.5 rounded-md border border-white/15 bg-white/10 px-2.5 py-1.5 text-[11px] font-medium text-slate-200 sm:text-xs"
+                    className="inline-flex items-center gap-2 rounded-md border border-white/15 bg-white/10 px-3 py-2 text-[11px] font-medium text-slate-100 sm:text-xs"
                   >
                     <ShieldCheck
-                      size={13}
+                      size={14}
                       className="shrink-0 text-brand-primary-light"
                     />
                     {feature}
@@ -246,10 +247,10 @@ const ServicesShowcase = () => {
               {/* EXPLORE BUTTON */}
               <a
                 href="/contact"
-                className="mt-5 inline-flex items-center gap-2.5 rounded-md bg-brand-primary px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-brand-primary-dark"
+                className="mt-6 inline-flex items-center gap-2.5 rounded-md bg-brand-primary px-4 py-3 text-sm font-bold text-white transition-colors duration-300 hover:bg-brand-primary-dark"
               >
                 Explore Solution
-                <ArrowRight size={16} />
+                <ArrowRight size={17} />
               </a>
             </div>
           </div>
@@ -261,22 +262,24 @@ const ServicesShowcase = () => {
                 key={category.id}
                 type="button"
                 onClick={() => setActiveCategory(category.id)}
-                className="group flex min-h-[82px] w-full flex-1 items-stretch border-b border-brand-border text-left transition-colors hover:bg-brand-light sm:min-h-[88px]"
+                aria-pressed={false}
+                className="group flex min-h-[90px] w-full flex-1 items-stretch border-b border-brand-border text-left transition-colors duration-300 hover:bg-brand-light sm:min-h-[100px]"
               >
-                {/* THUMBNAIL */}
-                <div className="w-[100px] shrink-0 overflow-hidden sm:w-[130px] lg:w-[150px]">
+                {/* FIXED THUMBNAIL SIZE */}
+                <div className="h-[90px] w-[105px] shrink-0 overflow-hidden bg-brand-light sm:h-[100px] sm:w-[135px] lg:w-[145px]">
                   <img
                     src={category.image}
                     alt={category.title}
                     loading="lazy"
-                    className="h-full min-h-[82px] w-full object-cover transition-transform duration-300 group-hover:scale-105 sm:min-h-[88px]"
+                    decoding="async"
+                    className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
                   />
                 </div>
 
                 {/* SERVICE INFORMATION */}
-                <div className="flex min-w-0 flex-1 items-center justify-between gap-2 px-3 py-2.5 sm:px-4">
+                <div className="flex min-w-0 flex-1 items-center justify-between gap-2 px-3 py-3 sm:px-4">
                   <div className="min-w-0">
-                    <h3 className="text-sm font-bold text-brand-dark sm:text-base">
+                    <h3 className="text-sm font-bold leading-snug text-brand-dark sm:text-base">
                       {category.title}
                     </h3>
 
@@ -286,8 +289,8 @@ const ServicesShowcase = () => {
                   </div>
 
                   <ChevronRight
-                    size={17}
-                    className="shrink-0 text-brand-muted transition-transform group-hover:translate-x-1 group-hover:text-brand-primary"
+                    size={18}
+                    className="shrink-0 text-brand-muted transition-transform duration-300 group-hover:translate-x-1 group-hover:text-brand-primary"
                   />
                 </div>
               </button>

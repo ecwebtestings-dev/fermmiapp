@@ -1,3 +1,5 @@
+import Images from "../../assets/images";
+
 const AboutHero = () => {
   return (
     <section className="relative isolate flex min-h-[460px] w-full items-center overflow-hidden bg-brand-dark sm:min-h-[450px] lg:min-h-[500px]">
@@ -5,13 +7,12 @@ const AboutHero = () => {
       <div
         className="absolute inset-0 -z-20 bg-cover bg-center"
         style={{
-          backgroundImage:
-            "url('https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=2000&q=90')",
+          backgroundImage:`url('${Images.technicians}')`
         }}
       />
 
       {/* Dark Overlay */}
-      <div className="absolute inset-0 -z-10 bg-[#041B38]/85" />
+      <div className="absolute inset-0 -z-10 bg-[#041B38]/15" />
 
       {/* Additional Gradient for Text Readability */}
       <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#041B38] via-[#041B38]/90 to-[#041B38]/45" />
@@ -25,12 +26,12 @@ const AboutHero = () => {
           </p>
 
           {/* Main Heading */}
-          <h1 className="max-w-[800px] font-semibold font-arial text-4xl leading-14 tracking-tight text-white sm:text-5xl md:text-6xl lg:text-[56px]">
+          <h1 className="max-w-[800px] font-semibold font-arial text-4xl leading-12 tracking-tight text-white sm:text-5xl md:text-6xl lg:text-[56px]">
             A trusted partner in security technology.
           </h1>
 
           {/* Description */}
-          <p className="mt-5 max-w-[650px] text-sm leading-5 text-slate-400 sm:text-lg sm:leading-6">
+          <p className="mt-5 max-w-[650px] text-sm leading-5 text-white sm:text-lg sm:leading-6">
             FERMI combines precision engineering, practical application
             knowledge and strict manufacturing discipline to support industrial
             ,commercial and domestic projects around the uganda.

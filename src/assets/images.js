@@ -27,6 +27,25 @@ import FenceAndLights from "../assets/FenceAndLights.jpeg";
 import EntrancScanner from "../assets/EntrancScanner.jpeg";
 import ElectricFenca from "../assets/ElectricFenca.jpg";
 import favicon from "../assets/favicon.png";
+import cctvacamera from "../assets/cctvacamera.jpg";
+import networks from "../assets/networks.jpg";
+import compoundcctv from "../assets/compoundcctv.jpg";
+import swiutcboard from "../assets/swiutcboard.jpg";
+import SmartLights from "../assets/SmartLights.jpeg";
+import Smart from "../assets/SMART.jpg";
+import AutomatedSmartDoor from "../assets/AutomatedSmartDoor.jpeg";
+import controlpanel from "../assets/controlpanel.jpg";
+import solar from "../assets/solar.jpg";
+import cctvMonitor from "../assets/cctvMonitor.jpg";
+import Firealarmswitch from "../assets/Firealarmswitch.jpg";
+import Intruderalarms from "../assets/Intruderalarms.jpg";
+import Lifts from "../assets/Lifts.jpg";
+import monitors from "../assets/monitors.jpg";
+import securitycameras from "../assets/securitycameras.jpg";
+import Firesmokesensor from "../assets/Firesmokesensor.jpg";
+import Ac from "../assets/Ac.jpg";
+import Technician from "../assets/Technician.jpeg";
+import technicians from "../assets/technicians.jpg";
 
 
 
@@ -61,6 +80,25 @@ const Images = {
   ElectricFenca,
   EntrancScanner,
   favicon,
+  cctvacamera,
+  networks,
+  compoundcctv,
+  swiutcboard,
+  SmartLights,
+  Smart,
+  AutomatedSmartDoor,
+  controlpanel,
+  solar,
+  cctvMonitor,
+  Firealarmswitch,
+  Intruderalarms,
+  Lifts,
+  monitors,
+  securitycameras,
+  Firesmokesensor,
+  Ac,
+  Technician,
+  technicians,
 };
 
 export default Images;

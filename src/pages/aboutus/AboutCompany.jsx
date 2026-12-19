@@ -32,8 +32,8 @@ const AboutCompanySection = () => {
   return (
     <section className="bg-white py-16 sm:py-20 lg:py-24">
       <div className="mx-auto grid w-full max-w-[1600px] grid-cols-1 items-center gap-10 px-6 sm:px-8 md:px-12 lg:grid-cols-2 lg:gap-12 lg:px-16">
-        <div className="relative min-h-[400px] overflow-hidden rounded-lg sm:min-h-[480px] lg:min-h-[500px]">
-          {/* Background Image */}
+        {/* IMAGE SECTION */}
+        <div className="relative order-2 mx-auto h-[400px] w-[99%] overflow-hidden rounded-lg sm:h-[480px] lg:order-1 lg:mx-0 lg:h-[500px] lg:w-full">
           <img
             src={Images.ManAtWork2}
             alt="Electrical engineering and technical installation work"
@@ -55,19 +55,16 @@ const AboutCompanySection = () => {
           </div>
         </div>
 
-        {/* RIGHT: COMPANY INFORMATION */}
-        <div className="flex flex-col">
-          {/* Section Label */}
+        {/* COMPANY INFORMATION */}
+        <div className="order-1 flex flex-col lg:order-2">
           <p className="mb-3 text-xs uppercase tracking-[0.2em] text-brand-primary sm:text-sm">
             OUR COMPANY
           </p>
 
-          {/* Heading */}
           <h2 className="max-w-[550px] text-4xl font-bold leading-[1.15] tracking-tight text-brand-dark sm:text-4xl lg:text-[40px]">
             Focused On Reliable Electrical & Security Solutions
           </h2>
 
-          {/* Description */}
           <div className="mt-6 space-y-4 text-sm leading-5 text-brand-gray sm:leading-6">
             <p>
               For over 5 years Fermi has been providing electrical, security and
@@ -84,7 +81,7 @@ const AboutCompanySection = () => {
           </div>
 
           {/* COMPANY STATISTICS */}
-          <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-2">
+          <div className="mt-8 grid grid-cols-2 gap-4">
             {companyFeatures.map((feature) => {
               const Icon = feature.icon;
 
@@ -93,17 +90,14 @@ const AboutCompanySection = () => {
                   key={feature.id}
                   className="flex min-h-[120px] flex-col items-center justify-center rounded-sm border border-brand-border bg-brand-light/70 px-4 py-5 text-center"
                 >
-                  {/* Icon */}
                   <div className="mb-3 text-brand-primary">
                     <Icon size={26} strokeWidth={1.8} />
                   </div>
 
-                  {/* Statistic */}
                   <h3 className="text-3xl font-bold text-brand-dark">
                     {feature.value}
                   </h3>
 
-                  {/* Label */}
                   <p className="mt-2 text-sm text-brand-gray sm:text-base">
                     {feature.title}
                   </p>

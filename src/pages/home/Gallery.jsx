@@ -3,38 +3,35 @@ import Images from "../../assets/images";
 const projects = [
   {
     id: 1,
-    title: "CCTV Camera Installation",
-    image: `${Images.cctvcamera}`,
+
+    image: `${Images.SmartLights}`,
     position: "project-one",
   },
   {
     id: 2,
-    title: "Fire Alarm System Installation",
-    image: `${Images.firealarm}`,
+
+    image: `${Images.EntrancScanner}`,
     position: "project-two",
   },
   {
     id: 3,
-    title: "Biometric Access Control",
-    image: `${Images.smartdoor}`,
+    image: `${Images.Smart}`,
     position: "project-three",
   },
   {
     id: 4,
-    title: "Network Infrastructure Installation",
+
     image: `${Images.netrag}`,
     position: "project-four",
   },
   {
     id: 5,
-    title: "Electric Fence Installation",
     image: `${Images.smartdoor}`,
     position: "project-five",
   },
   {
     id: 6,
-    title: "Electrical Installation",
-    image: "/images/projects/electrical-installation.jpg",
+    image: `${Images.EntrancScanner}`,
     position: "project-six",
   },
 ];
@@ -68,23 +65,9 @@ export default function ProjectsGallery() {
             >
               <img
                 src={project.image}
-                alt={project.title}
                 loading="lazy"
                 className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
               />
-
-              {/* Hover Overlay */}
-              <div className="project-overlay">
-                <div className="translate-y-3 transition-transform duration-500 group-hover:translate-y-0">
-                  <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-brand-primary-light sm:text-xs">
-                    Fermi Projects
-                  </p>
-
-                  <h3 className="text-base font-bold text-white sm:text-lg lg:text-xl">
-                    {project.title}
-                  </h3>
-                </div>
-              </div>
             </article>
           ))}
         </div>
