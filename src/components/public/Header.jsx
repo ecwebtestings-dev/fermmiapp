@@ -10,7 +10,6 @@ const navigationLinks = [
   { name: "Services", link: "/services" },
   { name: "Projects", link: "/projects" },
   { name: "About Us", link: "/about" },
-  { name: "Contact", link: "/contact" },
 ];
 
 function Header() {

@@ -4,7 +4,7 @@ const capabilities = [
   {
     id: 1,
     number: "01",
-    title: "TechnicalPlanning",
+    title: "Technical Planning",
     description:
       "Understanding project requirements, assessing site conditions and planning practical electrical, security and IT solutions.",
     icon: Network,
@@ -53,7 +53,7 @@ const IntegratedCapabilities = () => {
             One team from engineering to field support
           </h2>
 
-          <p className="mx-auto mt-6 max-w-[800px] text-sm leading-6 text-slate-300 sm:text-base sm:leading-8">
+          <p className="mx-auto mt-6 max-w-[800px] text-sm leading-6 text-slate-300 sm:text-base sm:leading-6">
             The most reliable security solution comes from connecting product
             knowledge, production discipline and the customer's real operating
             conditions.
@@ -61,17 +61,17 @@ const IntegratedCapabilities = () => {
         </div>
 
         {/* CAPABILITY CARDS */}
-        <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:mt-14 lg:grid-cols-4 lg:gap-4">
+        <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:mt-14 lg:grid-cols-4 lg:gap-4">
           {capabilities.map((capability) => {
             const Icon = capability.icon;
 
             return (
               <div
                 key={capability.id}
-                className="group flex min-h-[300px] flex-col rounded-md border border-white/10 bg-white/[0.06] p-6 transition-all duration-300  hover:border-brand-primary/40 hover:bg-white/[0.09] sm:p-6"
+                className="group flex min-h-[120px] flex-col rounded-md border border-white/10 bg-white/[0.06] p-3 transition-all duration-300  hover:border-brand-primary/40 hover:bg-white/[0.09] sm:p-6"
               >
                 {/* ICON AND NUMBER */}
-                <div className="mb-8 flex items-center justify-between">
+                <div className="mb-5 flex items-center justify-between">
                   <div className="text-brand-primary-light transition-transform duration-300 group-hover:scale-110">
                     <Icon size={34} strokeWidth={1.8} />
                   </div>
@@ -87,7 +87,7 @@ const IntegratedCapabilities = () => {
                 </h3>
 
                 {/* DESCRIPTION */}
-                <p className="mt-5 text-sm leading-5 text-slate-300 sm:text-sm sm:leading-6">
+                <p className="mt-3 text-sm leading-5 text-slate-300 sm:text-sm sm:leading-5">
                   {capability.description}
                 </p>
               </div>

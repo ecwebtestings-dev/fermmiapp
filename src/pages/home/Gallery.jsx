@@ -39,20 +39,20 @@ const projects = [
 export default function ProjectsGallery() {
   return (
     <section className="bg-white px-4 py-14 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
-      <div className="mx-auto max-w-[1400px]">
+      <div className="mx-auto max-w-[1200px]">
         {/* Section Heading */}
         <div className="mb-9 max-w-2xl sm:mb-12">
           <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-brand-primary">
-            Our Projects
+            Our works
           </p>
 
           <h2 className="text-3xl font-bold leading-tight tracking-tight text-brand-dark sm:text-4xl lg:text-[44px]">
-            Our Work Speaks for Itself.
+            Our work speaks for itself.
           </h2>
 
           <p className="mt-4 text-sm leading-6 text-brand-gray sm:text-base sm:leading-7">
             Explore some of our installation and integration work across
-            security, electrical and IT systems.
+            industries
           </p>
         </div>
 
@@ -73,12 +73,12 @@ export default function ProjectsGallery() {
         </div>
 
         {/* View All Projects */}
-        <div className="mt-8 flex justify-center sm:mt-10">
+        <div className="mt-8 flex justify-start sm:justify-end sm:mt-10">
           <a
             href="/projects"
-            className="inline-flex items-center justify-center rounded-sm bg-brand-primary px-6 py-3 text-sm font-semibold text-white transition-colors"
+            className="inline-flex items-center gap-2 rounded-sm bg-brand-primary px-6 py-3 text-sm font-semibold text-white transition-colors duration-300 hover:bg-brand-primary-dark"
           >
-            Explore Our Projects
+            Explore more
           </a>
         </div>
       </div>

@@ -9,26 +9,26 @@ import {
 const companyStats = [
   {
     id: 1,
-    value: "10+",
-    label: "Years of Experience",
+    value: "5+",
+    label: "Years of experience",
     icon: UsersRound,
   },
   {
     id: 2,
     value: "10+",
-    label: "Cities Served",
+    label: "Cities served",
     icon: MapPin,
   },
   {
     id: 3,
     value: "200+",
-    label: "Quality Product Models",
+    label: "Quality product models",
     icon: ShieldCheck,
   },
   {
     id: 4,
     value: "350+",
-    label: "Happy Clients",
+    label: "Happy clients",
     icon: Wrench,
   },
 ];
@@ -92,23 +92,23 @@ export default function AboutPreview() {
               <div
                 key={stat.id}
                 className={`
-                  flex min-h-[175px] flex-col items-center justify-center
-                  px-3 py-5 text-center sm:min-h-[190px] sm:px-5
+                  flex min-h-[120px] flex-col items-center justify-center
+                  px-3 py-3 text-center sm:min-h-[150px] sm:px-5
                   ${index % 2 === 0 ? "border-r border-brand-border" : ""}
-                  ${index < 2 ? "border-b border-brand-border" : ""}
+                  ${index < 2 ? "border-b border-slate-100" : ""}
                 `}
               >
                 <Icon
-                  size={38}
-                  strokeWidth={1.9}
-                  className="mb-3 text-brand-primary"
+                  size={25}
+                  strokeWidth={1.5}
+                  className="mb-1 text-brand-primary"
                 />
 
-                <h3 className="text-3xl font-bold tracking-tight text-brand-dark sm:text-4xl">
+                <h3 className="text-2xl font-bold tracking-tight text-brand-dark sm:text-3xl">
                   {stat.value}
                 </h3>
 
-                <p className="mt-1.5 text-xs leading-5 text-brand-gray sm:text-sm">
+                <p className="mt-1 text-xs leading-5 text-brand-gray sm:text-sm">
                   {stat.label}
                 </p>
               </div>

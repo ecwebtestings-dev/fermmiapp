@@ -76,7 +76,7 @@ export default function IndustriesSection() {
         {industries.map((industry, index) => (
           <a
             key={industry.id}
-            href={`/services#${industry.id}`}
+            href={`/services`}
             className={`
               group relative isolate block h-full shrink-0
               w-[82vw] snap-center overflow-hidden

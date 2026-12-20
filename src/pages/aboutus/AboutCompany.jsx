@@ -1,39 +1,11 @@
-import { UsersRound, Globe, Layers3, Building2 } from "lucide-react";
 import Images from "../../assets/images";
-
-const companyFeatures = [
-  {
-    id: 1,
-    value: "5+",
-    title: "Years of Experience",
-    icon: UsersRound,
-  },
-  {
-    id: 2,
-    value: "10+",
-    title: "Cities Served",
-    icon: Globe,
-  },
-  {
-    id: 3,
-    value: "1000+",
-    title: "Product Models",
-    icon: Layers3,
-  },
-  {
-    id: 4,
-    value: "1k+",
-    title: "Customers Supported",
-    icon: Building2,
-  },
-];
 
 const AboutCompanySection = () => {
   return (
-    <section className="bg-white py-16 sm:py-20 lg:py-24">
+    <section className="bg-white py-10 sm:py-20 lg:py-24">
       <div className="mx-auto grid w-full max-w-[1600px] grid-cols-1 items-center gap-10 px-6 sm:px-8 md:px-12 lg:grid-cols-2 lg:gap-12 lg:px-16">
         {/* IMAGE SECTION */}
-        <div className="relative order-2 mx-auto h-[400px] w-[99%] overflow-hidden rounded-lg sm:h-[480px] lg:order-1 lg:mx-0 lg:h-[500px] lg:w-full">
+        <div className="relative order-2 mx-auto h-[400px] w-full overflow-hidden rounded-lg sm:h-[480px] lg:order-1 lg:mx-0 lg:h-[500px] lg:w-full">
           <img
             src={Images.ManAtWork2}
             alt="Electrical engineering and technical installation work"
@@ -78,32 +50,6 @@ const AboutCompanySection = () => {
               solutions that improve safety, connectivity and operational
               reliability.
             </p>
-          </div>
-
-          {/* COMPANY STATISTICS */}
-          <div className="mt-8 grid grid-cols-2 gap-4">
-            {companyFeatures.map((feature) => {
-              const Icon = feature.icon;
-
-              return (
-                <div
-                  key={feature.id}
-                  className="flex min-h-[120px] flex-col items-center justify-center rounded-sm border border-brand-border bg-brand-light/70 px-4 py-5 text-center"
-                >
-                  <div className="mb-3 text-brand-primary">
-                    <Icon size={26} strokeWidth={1.8} />
-                  </div>
-
-                  <h3 className="text-3xl font-bold text-brand-dark">
-                    {feature.value}
-                  </h3>
-
-                  <p className="mt-2 text-sm text-brand-gray sm:text-base">
-                    {feature.title}
-                  </p>
-                </div>
-              );
-            })}
           </div>
         </div>
       </div>

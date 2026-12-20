@@ -74,7 +74,7 @@ export default function WhyChooseUs() {
           </p>
 
           {/* Strengths with Icons */}
-          <div className="mt-7 grid grid-cols-3 border-y border-white/10 py-5 sm:mt-10 sm:py-7">
+          <div className="mt-7 grid grid-cols-3  border-white/10 py-5 sm:mt-10 sm:py-7">
             {strengths.map((item, index) => {
               const Icon = item.icon;
 
@@ -82,7 +82,7 @@ export default function WhyChooseUs() {
                 <div
                   key={item.label}
                   className={`flex flex-col items-center px-1.5 text-center sm:px-4 ${
-                    index !== 2 ? "border-r border-white/10" : ""
+                    index !== 2 ? "border-white/10" : ""
                   }`}
                 >
                   <Icon

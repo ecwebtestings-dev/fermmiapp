@@ -40,7 +40,7 @@ export default function InquirySection() {
     "mb-1.5 block text-[11px] font-bold uppercase tracking-[0.08em] text-slate-500";
 
   return (
-    <section className="relative overflow-hidden bg-brand-dark px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+    <section id="inquiry" className="relative overflow-hidden bg-brand-dark px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
       {/* Background Accent */}
       <div className="pointer-events-none absolute -right-40 -top-40 h-[500px] w-[500px] rounded-full bg-brand-primary/10 blur-[120px]" />
 

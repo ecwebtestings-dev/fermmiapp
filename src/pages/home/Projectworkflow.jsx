@@ -28,7 +28,7 @@ const workflowSteps = [
 export default function ProjectWorkflow() {
   return (
     <section className="relative overflow-hidden bg-brand-light px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
-      <div className="mx-auto max-w-[1500px]">
+      <div className="mx-auto max-w-[1200px]">
         {/* Section Heading */}
         <div className="mx-auto mb-8 max-w-[900px] text-center sm:mb-12 lg:mb-16">
           <p className="mb-3 text-[11px] font-bold uppercase tracking-[0.2em] text-brand-primary sm:mb-4 sm:text-xs sm:tracking-[0.22em]">
@@ -36,10 +36,10 @@ export default function ProjectWorkflow() {
           </p>
 
           <h2 className="text-2xl font-bold leading-tight tracking-tight text-brand-dark sm:text-4xl lg:text-[48px]">
-            From Planning to Reliable Installation
+            From planning to reliable installation
           </h2>
 
-          <p className="mx-auto mt-3 max-w-[700px] text-sm leading-6 text-brand-gray sm:mt-5 sm:text-base sm:leading-7">
+          <p className="mx-auto mt-2 max-w-[700px] text-sm leading-4 text-brand-gray sm:mt-5 sm:text-base sm:leading-6">
             A structured approach ensures every project is properly planned,
             professionally installed and thoroughly tested.
           </p>
@@ -54,10 +54,10 @@ export default function ProjectWorkflow() {
             {workflowSteps.map((step) => (
               <article
                 key={step.number}
-                className="relative min-h-0 rounded-md border border-brand-border bg-white px-4 py-4 transition-shadow duration-300 hover:shadow-md sm:min-h-[235px] sm:px-5 sm:py-5 lg:min-h-[265px] lg:px-6 lg:py-6"
+                className="relative min-h-0 rounded-md border border-brand-border bg-white px-4 py-4 transition-shadow duration-300 hover:shadow-md sm:min-h-[200px] sm:px-5 sm:py-5 lg:px-6 lg:py-6"
               >
                 {/* Step Number */}
-                <div className="relative z-10 mb-4 flex h-11 w-11 items-center justify-center rounded-full border-[3px] border-white bg-brand-primary text-sm font-bold text-white sm:mb-6 sm:h-14 sm:w-14 sm:text-base lg:mb-8 lg:h-[66px] lg:w-[66px] lg:border-[4px] lg:text-lg">
+                <div className="relative z-10 mb-2 flex h-11 w-11 items-center justify-center rounded-full border-[3px] border-white bg-brand-primary text-sm font-bold text-white sm:mb-6 sm:h-14 sm:w-14 sm:text-base lg:mb-8 lg:h-[66px] lg:w-[66px] lg:border-[4px] lg:text-lg">
                   {step.number}
                 </div>
 

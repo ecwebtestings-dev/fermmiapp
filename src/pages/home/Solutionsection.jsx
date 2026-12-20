@@ -53,7 +53,7 @@ const benefits = [
   {
     title: "Professional Installation",
     description:
-      "Careful system installation, configuration and testing for dependable performance.",
+      "Careful system installation & configuration for dependable performance.",
     icon: ShieldCheck,
   },
   {
@@ -151,7 +151,7 @@ export default function SolutionsSection() {
             return (
               <div
                 key={benefit.title}
-                className={`flex min-h-[180px] items-center gap-5 px-6 py-8 sm:px-7 ${
+                className={`flex min-h-[130px] items-center gap-5 px-6 py-7 sm:px-7 ${
                   index !== 3
                     ? "border-b border-white/15 lg:border-b-0 lg:border-r"
                     : ""
@@ -166,7 +166,7 @@ export default function SolutionsSection() {
                 </div>
 
                 <div>
-                  <h3 className="mb-2 text-base font-bold text-white">
+                  <h3 className="mb-1 text-base font-bold text-white">
                     {benefit.title}
                   </h3>
 

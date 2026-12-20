@@ -13,31 +13,30 @@ const footerGroups = [
   {
     title: "Services",
     links: [
-      { label: "Domestic Services", href: "/services#domestic" },
-      { label: "Industrial Services", href: "/services#industrial" },
-      { label: "Commercial Services", href: "/services#commercial" },
-      { label: "Other Services", href: "/services#other" },
+      { label: "Domestic Services", href: "/services" },
+      { label: "Industrial Services", href: "/services" },
+      { label: "Commercial Services", href: "/services" },
+      { label: "Other Services", href: "/services" },
       { label: "View All Services", href: "/services" },
     ],
   },
   {
     title: "Solutions",
     links: [
-      { label: "Electrical Installations", href: "/services#electrical" },
-      { label: "CCTV & Surveillance", href: "/services#cctv" },
-      { label: "Fire Detection Systems", href: "/services#fire-safety" },
-      { label: "Access Control Systems", href: "/services#access-control" },
-      { label: "Networking & IT", href: "/services#networking" },
+      { label: "Electrical Installations", href: "/services" },
+      { label: "CCTV & Surveillance", href: "/services" },
+      { label: "Fire Detection Systems", href: "/services" },
+      { label: "Access Control Systems", href: "/services" },
+      { label: "Networking & IT", href: "/services" },
     ],
   },
   {
     title: "Support",
     links: [
       { label: "Book an Appointment", href: "/appointments" },
-      { label: "Maintenance Services", href: "/services#maintenance" },
-      { label: "Technical Support", href: "/contact" },
-      { label: "Frequently Asked Questions", href: "/faq" },
-      { label: "Contact Us", href: "/contact" },
+      { label: "Maintenance Services", href: "/services" },
+      { label: "Frequently Asked Questions", href: "#faq" },
+      { label: "Contact Us", href: "#inquiry" },
     ],
   },
   {
@@ -46,7 +45,7 @@ const footerGroups = [
       { label: "About Fermi", href: "/about" },
       { label: "Our Projects", href: "/projects" },
       { label: "Our Services", href: "/services" },
-      { label: "Get in Touch", href: "/contact" },
+      { label: "Get in Touch", href: "#inquiry" },
     ],
   },
 ];
@@ -68,7 +67,7 @@ export default function Footer() {
           <div className="max-w-[320px]">
             <a href="/" className="mb-6 inline-flex items-center gap-3">
               <img
-                src={Images.logo2}
+                src={Images.favicon}
                 alt="Fermi Professional IT Solutions"
                 className="h-12 w-auto object-contain"
               />
@@ -84,7 +83,7 @@ export default function Footer() {
               </span>
             </a>
 
-            <p className="max-w-[300px] text-sm leading-5 text-slate-400">
+            <p className="max-w-[300px] text-sm leading-5 text-slate-300">
               Delivering dependable electrical, security and IT solutions for
               homes, businesses and industries.
             </p>
@@ -130,16 +129,16 @@ export default function Footer() {
           {/* Navigation Groups */}
           {footerGroups.map((group) => (
             <div key={group.title}>
-              <h3 className="mb-6 text-sm font-bold text-white">
+              <h3 className="mb-2 text-sm font-semibold text-white">
                 {group.title}
               </h3>
 
-              <ul className="space-y-2">
+              <ul className="space-y-1">
                 {group.links.map((link) => (
                   <li key={link.label}>
                     <a
                       href={link.href}
-                      className="group inline-flex items-center gap-1 text-sm text-slate-400 transition-colors duration-200 hover:text-brand-primary-light"
+                      className="group inline-flex items-center gap-1 text-sm text-slate-300 transition-colors duration-200 hover:text-brand-primary-light"
                     >
                       {link.label}
 
@@ -158,7 +157,7 @@ export default function Footer() {
         {/* Bottom Footer */}
         <div className="flex flex-col gap-5 border-t border-white/10 py-6 text-xs text-slate-300 md:flex-row md:items-center md:justify-between">
           <p>
-            © {new Date().getFullYear()} Fermi IT Solutions. All rights
+            © {new Date().getFullYear()} Fermi. All rights
             reserved.
           </p>
 
@@ -170,26 +169,13 @@ export default function Footer() {
               Privacy Policy
             </a>
 
-            <span className="text-slate-600">|</span>
-
             <a href="/terms" className="transition-colors hover:text-white">
               Terms of Use
             </a>
-
-            <span className="text-slate-600">|</span>
-
             <a href="/sitemap" className="transition-colors hover:text-white">
               Sitemap
             </a>
           </div>
-
-          <a
-            href="/contact"
-            className="inline-flex items-center gap-2 transition-colors hover:text-brand-primary-light"
-          >
-            Contact Fermi
-            <ArrowUpRight size={14} />
-          </a>
         </div>
       </div>
     </footer>

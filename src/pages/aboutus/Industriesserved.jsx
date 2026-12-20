@@ -54,7 +54,7 @@ const industries = [
 
 const IndustriesWeServe = () => {
   return (
-    <section className="bg-white py-16 sm:py-20 lg:py-24">
+    <section className="bg--brand-primary-soft py-16 sm:py-20 lg:py-24">
       <div className="mx-auto w-full max-w-[1600px] px-6 sm:px-8 md:px-12 lg:px-16">
         {/* SECTION INTRODUCTION */}
         <div className="mx-auto max-w-[900px] text-center">
@@ -67,21 +67,20 @@ const IndustriesWeServe = () => {
           </h2>
 
           <p className="mx-auto mt-6 max-w-[800px] text-sm leading-6 text-brand-gray sm:text-base sm:leading-6">
-            We deliver tailored solutions designed
-            to meet the unique needs of homes, businesses and industrial
-            environments
+            We deliver tailored solutions designed to meet the unique needs of
+            homes, businesses and industrial environments
           </p>
         </div>
 
         {/* INDUSTRY CARDS */}
-        <div className="mt-12 grid grid-cols-1 overflow-hidden rounded-lg border border-brand-border sm:grid-cols-2 lg:mt-14 lg:grid-cols-3">
+        <div className="mt-12 grid grid-cols-1 overflow-hidden rounded-lg border border-brand-border sm:grid-cols-2 lg:mt-10 lg:grid-cols-3">
           {industries.map((industry, index) => {
             const Icon = industry.icon;
 
             return (
               <div
                 key={industry.id}
-                className={`group min-h-[260px] bg-white px-5 py-5 transition-colors duration-300 hover:bg-brand-light/70 sm:px-8 sm:py-9 ${
+                className={`group min-h-[100px] bg-white px-2 py-2 transition-colors duration-300 hover:bg-brand-light/70 sm:px-8 sm:py-9 ${
                   index % 3 !== 2 ? "lg:border-r lg:border-brand-border" : ""
                 } ${index < 3 ? "lg:border-b lg:border-brand-border" : ""} ${
                   index % 2 === 0
@@ -104,7 +103,7 @@ const IndustriesWeServe = () => {
                 </h3>
 
                 {/* DESCRIPTION */}
-                <p className="mt-4 max-w-[420px] text-sm leading-6 text-brand-gray">
+                <p className="mt-4 max-w-[300px] text-sm leading-6 text-brand-gray">
                   {industry.description}
                 </p>
               </div>

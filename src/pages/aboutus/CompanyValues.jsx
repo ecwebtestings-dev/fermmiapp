@@ -38,7 +38,7 @@ const CompanyValuesSection = () => {
             Driven by precision, guided by purpose.
           </h2>
 
-          <p className="mx-auto mt-6 max-w-[800px] text-sm leading-7 text-brand-gray sm:text-base sm:leading-8">
+          <p className="mx-auto mt-6 max-w-[800px] text-sm leading-5 text-brand-gray sm:text-base sm:leading-7">
             Our commitment is to deliver dependable electrical, security and IT
             solutions through professional workmanship, practical engineering
             and lasting client relationships.
@@ -46,18 +46,18 @@ const CompanyValuesSection = () => {
         </div>
 
         {/* COMPANY VALUES */}
-        <div className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-2 lg:mt-14 lg:grid-cols-3 lg:gap-7">
+        <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2 lg:mt-14 lg:grid-cols-3 lg:gap-7">
           {companyValues.map((value, index) => {
             const Icon = value.icon;
 
             return (
               <div
                 key={value.id}
-                className="min-h-[250px] rounded-md border border-brand-border bg-white p-5 sm:p-5"
+                className="min-h-[150px] rounded-md border border-brand-border bg-white p-3 sm:p-5"
               >
                 {/* ICON */}
                 <div
-                  className={`mb-9 flex h-10 w-10 items-center justify-center rounded-full ${
+                  className={`mb-5 flex h-10 w-10 items-center justify-center rounded-full ${
                     index === 1
                       ? "bg-brand-primary text-white"
                       : "bg-brand-primary-soft text-brand-primary"
@@ -72,7 +72,7 @@ const CompanyValuesSection = () => {
                 </h3>
 
                 {/* DESCRIPTION */}
-                <p className="mt-5 text-sm leading-5 text-brand-gray sm:text-base sm:leading-6">
+                <p className="mt-3 text-sm leading-5 text-brand-gray sm:text-base sm:leading-6">
                   {value.description}
                 </p>
               </div>
