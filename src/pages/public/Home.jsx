@@ -5,7 +5,6 @@ import FAQSection from "../home/Faq";
 import ProjectsGallery from "../home/Gallery";
 import IndustriesSection from "../home/Industrysection";
 import InquirySection from "../home/Inquiry";
-import ProjectWorkflow from "../home/Projectworkflow";
 import SolutionsSection from "../home/Solutionsection";
 import WhyChooseUs from "../home/Whyus";
 
@@ -13,17 +12,14 @@ import WhyChooseUs from "../home/Whyus";
 export default function Home() {
   return (
     <main>
-      <HeroSlider/>
-      <SolutionsSection/>
-      <WhyChooseUs/>
-      <IndustriesSection/>
-      <AboutPreview/>
-      <ProjectWorkflow/>
-      <InquirySection/>
-      <FAQSection/>
-      <ProjectsGallery/>
-      
-
+      <HeroSlider />
+      <SolutionsSection />
+      <WhyChooseUs />
+      <IndustriesSection />
+      <AboutPreview />
+      <FAQSection />
+      <InquirySection />
+      <ProjectsGallery />
     </main>
-  )
+  );
 }
