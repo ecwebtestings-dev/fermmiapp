@@ -1,15 +1,8 @@
+import { useState } from "react";
 import { ArrowRight, Clock3, Settings2, Headset } from "lucide-react";
 
-const inquirySubjects = [
-  "Domestic Services",
-  "Industrial Services",
-  "Commercial Services",
-  "Electrical Installations",
-  "CCTV & Security Systems",
-  "Fire Detection & Alarm Systems",
-  "Networking & IT Solutions",
-  "Maintenance & Technical Support",
-];
+import { createInquiry } from "../../api/inquiry";
+import { getFieldErrors, getErrorMessage } from "../../api/apiClient";
 
 const inquiryHighlights = [
   {
@@ -26,21 +19,126 @@ const inquiryHighlights = [
   },
 ];
 
-export default function InquirySection() {
-  const handleSubmit = (event) => {
-    event.preventDefault();
+const initialFormData = {
+  full_name: "",
+  email: "",
+  phone: "",
+  subject: "",
+  message: "",
+};
 
-    // Connect this form to your backend API or email service.
-  };
+export default function InquirySection() {
+  const [formData, setFormData] = useState(initialFormData);
+  const [fieldErrors, setFieldErrors] = useState({});
+  const [loading, setLoading] = useState(false);
+  const [successMessage, setSuccessMessage] = useState("");
+  const [errorMessage, setErrorMessage] = useState("");
 
   const inputClass =
-    "w-full rounded-sm border border-brand-border bg-white px-3 py-2.5 text-sm text-slate-400 outline-none transition-colors placeholder:text-slate-400 focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/10";
+    "w-full rounded-sm border border-brand-border bg-white px-3 py-2.5 text-sm text-brand-dark outline-none transition-colors placeholder:text-slate-400 focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/10";
 
   const labelClass =
     "mb-1.5 block text-[11px] font-bold uppercase tracking-[0.08em] text-slate-500";
 
+  // HANDLE INPUT CHANGES
+  const handleChange = (event) => {
+    const { name, value } = event.target;
+
+    setFormData((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
+
+    setFieldErrors((prev) => ({
+      ...prev,
+      [name]: "",
+    }));
+
+    setErrorMessage("");
+    setSuccessMessage("");
+  };
+
+  // VALIDATE FORM
+  const isValid = () => {
+    const errors = {};
+
+    if (!formData.full_name.trim()) {
+      errors.full_name = "Full name is required.";
+    } else if (formData.full_name.trim().length < 2) {
+      errors.full_name = "Enter at least 2 characters.";
+    }
+
+    // Email is optional, but validate it when provided.
+    if (
+      formData.email.trim() &&
+      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email.trim())
+    ) {
+      errors.email = "Enter a valid email address.";
+    }
+
+    if (!formData.phone.trim()) {
+      errors.phone = "Phone number is required.";
+    } else if (!/^\+?[0-9\s()-]{9,15}$/.test(formData.phone.trim())) {
+      errors.phone = "Enter a valid phone number.";
+    }
+
+    if (!formData.subject.trim()) {
+      errors.subject = "Please enter an inquiry subject.";
+    }
+
+    setFieldErrors(errors);
+
+    return Object.keys(errors).length === 0;
+  };
+
+  // SUBMIT INQUIRY
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+
+    if (!isValid()) return;
+
+    setLoading(true);
+    setErrorMessage("");
+    setSuccessMessage("");
+
+    const inquiryData = {
+      full_name: formData.full_name.trim(),
+      email: formData.email.trim() || null,
+      phone: formData.phone.trim(),
+      subject: formData.subject.trim(),
+      message: formData.message.trim() || null,
+    };
+
+    try {
+      const response = await createInquiry(inquiryData);
+
+      setSuccessMessage(
+        response.data?.message ||
+          "Your inquiry has been submitted successfully.",
+      );
+
+      setFormData(initialFormData);
+      setFieldErrors({});
+    } catch (error) {
+      const errors = getFieldErrors(error);
+
+      setFieldErrors(errors);
+
+      setErrorMessage(
+        getErrorMessage(error) ||
+          error.response?.data?.message ||
+          "Unable to submit your inquiry. Please try again.",
+      );
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
-    <section id="inquiry" className="relative overflow-hidden bg-brand-dark px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+    <section
+      id="inquiry"
+      className="relative overflow-hidden bg-brand-dark px-4 py-12 sm:px-6 lg:px-8 lg:py-16"
+    >
       {/* Background Accent */}
       <div className="pointer-events-none absolute -right-40 -top-40 h-[500px] w-[500px] rounded-full bg-brand-primary/10 blur-[120px]" />
 
@@ -61,7 +159,7 @@ export default function InquirySection() {
             solution.
           </p>
 
-          {/* Inquiry Highlights with Icons */}
+          {/* Inquiry Highlights */}
           <div className="mt-8 hidden grid-cols-3 gap-2.5 sm:grid lg:mt-10 sm:gap-3">
             {inquiryHighlights.map((item) => {
               const Icon = item.icon;
@@ -88,59 +186,80 @@ export default function InquirySection() {
 
         {/* Right: Inquiry Form */}
         <div className="w-full rounded-sm bg-white p-6 shadow-sm sm:p-6 lg:justify-self-end lg:p-9">
-          <form onSubmit={handleSubmit} className="space-y-4">
-            {/* Full Name & Company */}
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <div>
-                <label htmlFor="fullName" className={labelClass}>
-                  Full Name
-                </label>
+          {successMessage ? (
+            <div className="py-10 text-center">
+              <h3 className="text-xl font-bold text-brand-dark">
+                Inquiry Submitted
+              </h3>
 
-                <input
-                  type="text"
-                  id="fullName"
-                  name="fullName"
-                  placeholder="Enter your full name"
-                  autoComplete="name"
-                  required
-                  className={inputClass}
-                />
-              </div>
+              <p className="mt-3 text-sm leading-6 text-brand-gray">
+                {successMessage}
+              </p>
 
-              <div>
-                <label htmlFor="company" className={labelClass}>
-                  Company
-                </label>
-
-                <input
-                  type="text"
-                  id="company"
-                  name="company"
-                  placeholder="Company name (optional)"
-                  autoComplete="organization"
-                  className={inputClass}
-                />
-              </div>
+              <button
+                type="button"
+                onClick={() => setSuccessMessage("")}
+                className="mt-6 rounded-sm bg-brand-primary px-5 py-3 text-sm font-semibold text-white"
+              >
+                Send another inquiry
+              </button>
             </div>
+          ) : (
+            <form onSubmit={handleSubmit} className="space-y-4">
+              {/* Full Name & Email */}
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div>
+                  <label htmlFor="full_name" className={labelClass}>
+                    Full Name
+                  </label>
 
-            {/* Email & Phone */}
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <div>
-                <label htmlFor="email" className={labelClass}>
-                  Email Address
-                </label>
+                  <input
+                    type="text"
+                    id="full_name"
+                    name="full_name"
+                    value={formData.full_name}
+                    onChange={handleChange}
+                    placeholder="Enter your full name"
+                    autoComplete="name"
+                    className={`${inputClass} ${
+                      fieldErrors.full_name ? "border-red-400" : ""
+                    }`}
+                  />
 
-                <input
-                  type="email"
-                  id="email"
-                  name="email"
-                  placeholder="name@example.com"
-                  autoComplete="email"
-                  required
-                  className={inputClass}
-                />
+                  {fieldErrors.full_name && (
+                    <p className="mt-1 text-xs text-red-500">
+                      {fieldErrors.full_name}
+                    </p>
+                  )}
+                </div>
+
+                <div>
+                  <label htmlFor="email" className={labelClass}>
+                    Email address (Optional)
+                  </label>
+
+                  <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    value={formData.email}
+                    onChange={handleChange}
+                    placeholder="name@gmail.com"
+                    autoComplete="email"
+                    className={`${inputClass} ${
+                      fieldErrors.email ? "border-red-400" : ""
+                    }`}
+                  />
+
+                  {fieldErrors.email && (
+                    <p className="mt-1 text-xs text-red-500">
+                      {fieldErrors.email}
+                    </p>
+                  )}
+                </div>
               </div>
 
+              {/* Phone */}
               <div>
                 <label htmlFor="phone" className={labelClass}>
                   Phone Number
@@ -150,71 +269,98 @@ export default function InquirySection() {
                   type="tel"
                   id="phone"
                   name="phone"
-                  placeholder="+256 712345678"
+                  value={formData.phone}
+                  onChange={handleChange}
+                  placeholder="+256712345678"
                   autoComplete="tel"
-                  required
-                  className={inputClass}
+                  className={`${inputClass} ${
+                    fieldErrors.phone ? "border-red-400" : ""
+                  }`}
                 />
+
+                {fieldErrors.phone && (
+                  <p className="mt-1 text-xs text-red-500">
+                    {fieldErrors.phone}
+                  </p>
+                )}
               </div>
-            </div>
 
-            {/* Subject */}
-            <div>
-              <label htmlFor="subject" className={labelClass}>
-                Service Interested In
-              </label>
+              {/* Subject */}
+              <div>
+                <label htmlFor="subject" className={labelClass}>
+                  Main subject
+                </label>
 
-              <select
-                id="subject"
-                name="subject"
-                defaultValue=""
-                required
-                className={`${inputClass} cursor-pointer`}
+                <input
+                  type="text"
+                  id="subject"
+                  name="subject"
+                  value={formData.subject}
+                  onChange={handleChange}
+                  placeholder="What is your inquiry about?"
+                  className={`${inputClass} ${
+                    fieldErrors.subject ? "border-red-400" : ""
+                  }`}
+                />
+
+                {fieldErrors.subject && (
+                  <p className="mt-1 text-xs text-red-500">
+                    {fieldErrors.subject}
+                  </p>
+                )}
+              </div>
+
+              {/* Message */}
+              <div>
+                <label htmlFor="message" className={labelClass}>
+                  Tell us about your needs (Optional)
+                </label>
+
+                <textarea
+                  id="message"
+                  name="message"
+                  value={formData.message}
+                  onChange={handleChange}
+                  rows={3}
+                  placeholder="Tell us more about what you would like to know or understand"
+                  className={`${inputClass} min-h-[95px] resize-y`}
+                />
+
+                {fieldErrors.message && (
+                  <p className="mt-1 text-xs text-red-500">
+                    {fieldErrors.message}
+                  </p>
+                )}
+              </div>
+
+              {/* General Error */}
+              {errorMessage && (
+                <p className="rounded-sm bg-red-50 px-3 py-2 text-sm text-red-600">
+                  {errorMessage}
+                </p>
+              )}
+
+              {/* Submit */}
+              <button
+                type="submit"
+                disabled={loading}
+                className="group flex w-full items-center justify-center gap-3 rounded-sm bg-brand-primary px-5 py-3 text-sm font-semibold text-white transition-colors duration-300 hover:bg-brand-primary-dark disabled:cursor-not-allowed disabled:opacity-60"
               >
-                <option value="" disabled>
-                  Select an inquiry subject
-                </option>
+                {loading ? "Sending Inquiry..." : "Send Inquiry"}
 
-                {inquirySubjects.map((subject) => (
-                  <option key={subject} value={subject}>
-                    {subject}
-                  </option>
-                ))}
-              </select>
-            </div>
+                {!loading && (
+                  <ArrowRight
+                    size={17}
+                    className="transition-transform duration-300 group-hover:translate-x-1"
+                  />
+                )}
+              </button>
 
-            {/* Message */}
-            <div>
-              <label htmlFor="message" className={labelClass}>
-                Detailed Message
-              </label>
-
-              <textarea
-                id="message"
-                name="message"
-                rows={3}
-                placeholder="Tell us about your project or requirements..."
-                required
-                className={`${inputClass} min-h-[95px] resize-y`}
-              />
-            </div>
-
-            {/* Submit */}
-            <button
-              type="submit"
-              className="group flex w-full items-center justify-center gap-3 rounded-sm bg-brand-primary px-5 py-3 text-sm font-semibold text-white transition-colors duration-300 hover:bg-brand-primary-dark"
-            >
-              Send Inquiry
-              <ArrowRight
-                size={17}
-                className="transition-transform duration-300 group-hover:translate-x-1"
-              />
-            </button>
-
-            <p className="text-center text-[11px] leading-5 text-brand-gray">
-              Your inquiry details will be used to respond to your request.
-            </p>
-          </form>
+              <p className="text-center text-[11px] leading-5 text-brand-gray">
+                Your inquiry details will be used to respond to your request.
+              </p>
+            </form>
+          )}
         </div>
       </div>
     </section>
