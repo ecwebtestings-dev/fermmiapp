@@ -15,14 +15,32 @@ const navigationLinks = [
 function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [visible, setVisible] = useState(true);
 
   // HEADER SCROLL EFFECT
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 40);
-    };
+    let previousScrollY = window.scrollY;
 
-    handleScroll();
+    const handleScroll = () => {
+      const currentScrollY = window.scrollY;
+
+      setScrolled(currentScrollY > 40);
+
+      // Always show header at the top.
+      if (currentScrollY <= 40) {
+        setVisible(true);
+      }
+      // Scrolling down: hide header.
+      else if (currentScrollY > previousScrollY) {
+        setVisible(false);
+      }
+      // Scrolling up: show header.
+      else if (currentScrollY < previousScrollY) {
+        setVisible(true);
+      }
+
+      previousScrollY = currentScrollY;
+    };
 
     window.addEventListener("scroll", handleScroll, {
       passive: true,
@@ -33,6 +51,13 @@ function Header() {
     };
   }, []);
 
+  // KEEP HEADER VISIBLE WHEN MOBILE MENU IS OPEN
+  useEffect(() => {
+    if (menuOpen) {
+      setVisible(true);
+    }
+  }, [menuOpen]);
+
   // CLOSE MOBILE MENU WHEN NAVIGATING
   const closeMenu = () => {
     setMenuOpen(false);
@@ -40,10 +65,12 @@ function Header() {
 
   return (
     <header
-      className={`fixed left-0 right-0 top-0 z-50 border-b transition-all duration-300 ${
+      className={`fixed left-0 right-0 top-0 z-50 transition-all duration-300 ${
+        visible || menuOpen ? "translate-y-0" : "-translate-y-full"
+      } ${
         scrolled
-          ? "border-brand-border bg-white shadow-sm"
-          : "border-white/10 bg-brand-dark/10 shadow-lg backdrop-blur-xl backdrop-saturate-150"
+          ? " bg-white shadow-sm"
+          :  "shadow-sm backdrop-blur-xl"
       }`}
     >
       <div className="mx-auto flex h-[70px] max-w-[1400px] items-center justify-between px-5 sm:px-8 md:px-12 lg:px-16">

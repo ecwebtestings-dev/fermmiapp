@@ -5,7 +5,7 @@ const AboutCompanySection = () => {
     <section className="bg-white py-10 sm:py-20 lg:py-24">
       <div className="mx-auto grid w-full max-w-[1600px] grid-cols-1 items-center gap-10 px-6 sm:px-8 md:px-12 lg:grid-cols-2 lg:gap-12 lg:px-16">
         {/* IMAGE SECTION */}
-        <div className="relative order-2 mx-auto h-[400px] w-full overflow-hidden rounded-lg sm:h-[480px] lg:order-1 lg:mx-0 lg:h-[500px] lg:w-full">
+        <div className="relative order-2 mx-auto h-[400px] w-full overflow-hidden sm:h-[480px] lg:order-1 lg:mx-0 lg:h-[500px] lg:w-full">
           <img
             src={Images.ManAtWork2}
             alt="Electrical engineering and technical installation work"

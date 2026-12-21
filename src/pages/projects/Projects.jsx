@@ -94,32 +94,30 @@ const Projects = () => {
     <main className="bg-white">
       <section className="relative isolate flex min-h-[500px] items-center overflow-hidden bg-brand-dark text-white sm:min-h-[500px]">
         <img
-          src={Images.ManAtWork2}
-          alt="bk"
+          src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1920&q=85"
+          alt=""
           aria-hidden="true"
           fetchPriority="high"
           className="absolute inset-0 h-full w-full object-cover object-center"
         />
         {/* DARK OVERLAY */}
-        <div className="absolute inset-0 bg-brand-dark/75" />
-        <div className="absolute inset-0 bg-gradient-to-r from-brand-dark/95 via-brand-dark/75 to-brand-dark/40" />
-        
-        
+        <div className="absolute inset-0 bg-brand-dark/65" />
+        <div className="absolute inset-0 bg-gradient-to-r from-brand-dark/65 via-brand-dark/45 to-brand-dark/10" />
+
         {/* Hero Content */}
         <div className="relative z-10 mx-auto w-full max-w-[1200px] px-5 py-20 sm:px-8 lg:px-8 lg:py-20">
           <p className="mb-5 text-xs uppercase tracking-[0.22em] text-brand-primary-light sm:text-sm">
             OUR PROJECTS
           </p>
 
-          <h1 className="max-w-4xl text-3xl font-arial font-bold leading-13 tracking-tight text-white sm:text-5xl lg:text-[55px]">
-            Works That Reflects Our  <br />Expertise.
+          <h1 className="max-w-4xl text-4xl font-arial font-bold leading-13 tracking-tight text-white sm:text-5xl lg:text-[50px]">
+            Works that reflects our <br />
+            Expertise.
           </h1>
 
-          <p className="mt-6 max-w-2xl text-sm leading-5 text-slate-400 sm:text-base sm:leading-5">
+          <p className="mt-3 max-w-2xl text-sm leading-5 text-white sm:text-base sm:leading-5">
             Explore our completed installation projects across security,
-            electrical systems and IT infrastructure. 
-
-
+            electrical systems and IT infrastructure.
           </p>
         </div>
       </section>

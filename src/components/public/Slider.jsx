@@ -8,8 +8,8 @@ const heroSlides = [
   {
     id: 1,
     badge: "ELECTRICAL ENGINEERING SOLUTIONS",
-    title: "Powering Your World.",
-    highlight: "Safely and Reliably.",
+    title: "Fermi Security,",
+    highlight: "Electrical & IT Solutions",
     description:
       "Professional electrical installations, maintenance and repair services designed to deliver safe and dependable power solutions.",
     buttonText: "Explore Our Services",

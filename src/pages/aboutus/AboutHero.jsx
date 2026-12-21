@@ -1,4 +1,3 @@
-import Images from "../../assets/images";
 
 const AboutHero = () => {
   return (
@@ -7,7 +6,8 @@ const AboutHero = () => {
       <div
         className="absolute inset-0 -z-20 bg-cover bg-center"
         style={{
-          backgroundImage:`url('${Images.technicians}')`
+          backgroundImage:
+            "url('https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=1600&q=85')",
         }}
       />
 
