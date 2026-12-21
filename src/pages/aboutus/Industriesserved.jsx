@@ -126,8 +126,8 @@ const industries = [
 
 const IndustriesWeServe = () => {
   return (
-    <section className="bg-brand-primary-soft py-16 sm:py-20 lg:py-24">
-      <div className="mx-auto w-full max-w-[1600px] px-6 sm:px-8 md:px-12 lg:px-16">
+    <section className="bg-brand-primary-soft py-5 sm:py-20 lg:py-24">
+      <div className="mx-auto w-full max-w-[1200px] px-6 sm:px-8 md:px-12 lg:px-16">
         {/* SECTION INTRODUCTION */}
         <div className="mx-auto max-w-[900px] text-center">
           <p className="mb-5 text-xs uppercase tracking-[0.2em] text-brand-primary sm:text-sm">
@@ -152,7 +152,7 @@ const IndustriesWeServe = () => {
             return (
               <div
                 key={industry.id}
-                className="group relative flex min-h-[270px] flex-col justify-end overflow-hidden bg-cover bg-center px-6 py-8 sm:px-8 sm:py-9"
+                className="group relative flex min-h-[200px] flex-col justify-end overflow-hidden bg-cover bg-center px-4 py-4 sm:px-7 sm:py-7"
                 style={{
                   backgroundImage: `url("${industry.image}")`,
                 }}
@@ -163,7 +163,7 @@ const IndustriesWeServe = () => {
                 {/* CARD CONTENT */}
                 <div className="relative z-10">
                   {/* ICON */}
-                  <div className="mb-5 flex h-11 w-11 items-center justify-center rounded-full bg-white/15 text-white">
+                  <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-full bg-white/15 text-white">
                     <Icon size={22} strokeWidth={1.8} />
                   </div>
 
@@ -173,7 +173,7 @@ const IndustriesWeServe = () => {
                   </h3>
 
                   {/* DESCRIPTION */}
-                  <p className="mt-3 max-w-[320px] text-sm leading-6 text-white/85">
+                  <p className="mt-1 max-w-[320px] text-sm leading-6 text-white/85">
                     {industry.description}
                   </p>
                 </div>
