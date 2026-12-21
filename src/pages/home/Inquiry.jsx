@@ -189,7 +189,7 @@ export default function InquirySection() {
           {successMessage ? (
             <div className="py-10 text-center">
               <h3 className="text-xl font-bold text-brand-dark">
-                Inquiry Submitted
+                Sent Successfully
               </h3>
 
               <p className="mt-3 text-sm leading-6 text-brand-gray">
@@ -199,7 +199,7 @@ export default function InquirySection() {
               <button
                 type="button"
                 onClick={() => setSuccessMessage("")}
-                className="mt-6 rounded-sm bg-brand-primary px-5 py-3 text-sm font-semibold text-white"
+                className="mt-6 text-sm font-semibold text-brand-primary"
               >
                 Send another inquiry
               </button>
@@ -219,7 +219,7 @@ export default function InquirySection() {
                     name="full_name"
                     value={formData.full_name}
                     onChange={handleChange}
-                    placeholder="Enter your full name"
+                    placeholder="Full name"
                     autoComplete="name"
                     className={`${inputClass} ${
                       fieldErrors.full_name ? "border-red-400" : ""
@@ -297,7 +297,6 @@ export default function InquirySection() {
                   name="subject"
                   value={formData.subject}
                   onChange={handleChange}
-                  placeholder="What is your inquiry about?"
                   className={`${inputClass} ${
                     fieldErrors.subject ? "border-red-400" : ""
                   }`}
@@ -322,7 +321,6 @@ export default function InquirySection() {
                   value={formData.message}
                   onChange={handleChange}
                   rows={3}
-                  placeholder="Tell us more about what you would like to know or understand"
                   className={`${inputClass} min-h-[95px] resize-y`}
                 />
 

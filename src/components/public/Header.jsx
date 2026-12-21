@@ -43,7 +43,7 @@ function Header() {
       className={`fixed left-0 right-0 top-0 z-50 border-b transition-all duration-300 ${
         scrolled
           ? "border-brand-border bg-white shadow-sm"
-          : "border-white/10 bg-brand-dark/40 shadow-lg backdrop-blur-xl backdrop-saturate-150"
+          : "border-white/10 bg-brand-dark/10 shadow-lg backdrop-blur-xl backdrop-saturate-150"
       }`}
     >
       <div className="mx-auto flex h-[70px] max-w-[1400px] items-center justify-between px-5 sm:px-8 md:px-12 lg:px-16">
