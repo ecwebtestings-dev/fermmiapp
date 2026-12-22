@@ -1,37 +1,15 @@
+
 @import url("https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&display=swap");
 @import "tailwindcss";
 
+/* ================= THEME ================= */
+
 @theme {
+  /* Typography */
   --font-sans: "Segoe UI", Arial, sans-serif;
   --font-arial: "Arial", sans-serif;
+  --font-oswald: "Oswald", sans-serif;
 
-  --animate-slide-up: slideUp 0.8s ease forwards;
-  --animate-fade-in: fadeIn 0.8s ease forwards;
-
-  @keyframes slideUp {
-    from {
-      opacity: 0;
-      transform: translateY(30px);
-    }
-
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
-  @keyframes fadeIn {
-    from {
-      opacity: 0;
-    }
-
-    to {
-      opacity: 1;
-    }
-  }
-}
-
-@theme {
   /* Primary brand colours */
   --color-brand-primary: #087fe5;
   --color-brand-primary-dark: #0669c2;
@@ -50,28 +28,49 @@
   --color-brand-muted: #94a3b8;
   --color-brand-border: #cbd5e1;
 
-  /* Typography */
-  --font-sans: "Segoe UI", Arial, sans-serif;
-  --font-oswald: "Oswald", sans-serif;
+  /* Animations */
+  --animate-slide-up: slideUp 0.8s ease forwards;
+  --animate-fade-in: fadeIn 0.8s ease forwards;
+
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
 }
+
+/* ================= GLOBAL STYLES ================= */
 
 body {
   margin: 0;
-  font-family: "Segoe UI", Arial, sans-serif;
+  font-family: var(--font-sans);
   background-color: var(--color-brand-light);
   color: var(--color-brand-dark);
 }
 
+/* Hide scrollbar */
 .hide-scrollbar {
-  -ms-overflow-style: none; 
-  scrollbar-width: none; 
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
 .hide-scrollbar::-webkit-scrollbar {
-  display: none; 
+  display: none;
 }
-
-
 
 /* ================= SOLUTIONS MARQUEE ================= */
 
@@ -88,145 +87,10 @@ body {
   from {
     transform: translateX(0);
   }
-
   to {
     transform: translateX(calc(-50% - 10px));
   }
 }
-
-/* Respect reduced-motion preferences */
-@media (prefers-reduced-motion: reduce) {
-  .solutions-track {
-    animation: none;
-  }
-}
-
-
-
-/* ================= PROJECTS MOSAIC GALLERY ================= */
-
-.projects-gallery {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  grid-template-rows: repeat(2, minmax(200px, 1fr));
-  grid-template-areas:
-    "one two three three"
-    "four two five six";
-  gap: 8px;
-  aspect-ratio: 2.05 / 1;
-}
-
-.project-item {
-  position: relative;
-  min-width: 0;
-  min-height: 0;
-  overflow: hidden;
-  background-color: var(--color-brand-border);
-}
-
-.project-one {
-  grid-area: one;
-}
-
-.project-two {
-  grid-area: two;
-}
-
-.project-three {
-  grid-area: three;
-}
-
-.project-four {
-  grid-area: four;
-}
-
-.project-five {
-  grid-area: five;
-}
-
-.project-six {
-  grid-area: six;
-}
-
-.project-overlay {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: flex-end;
-  padding: 16px;
-  background: linear-gradient(
-    to top,
-    rgba(6, 20, 38, 0.9),
-    rgba(6, 20, 38, 0.15) 65%,
-    transparent
-  );
-  opacity: 0;
-  transition: opacity 300ms ease;
-}
-
-.project-item:hover .project-overlay,
-.project-item:focus-within .project-overlay {
-  opacity: 1;
-}
-
-/* Mobile Layout */
-@media (max-width: 639px) {
-  .projects-gallery {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-rows: repeat(4, 135px);
-    grid-template-areas:
-      "one two"
-      "four two"
-      "three three"
-      "five six";
-    gap: 6px;
-    aspect-ratio: auto;
-  }
-
-  .project-overlay {
-    padding: 10px;
-    opacity: 1;
-    background: linear-gradient(
-      to top,
-      rgba(6, 20, 38, 0.85),
-      transparent 80%
-    );
-  }
-
-  .project-overlay h3 {
-    font-size: 12px;
-    line-height: 1.4;
-  }
-
-  .project-overlay p {
-    font-size: 8px;
-    margin-bottom: 4px;
-  }
-}
-
-/* Tablet Layout */
-@media (min-width: 640px) and (max-width: 1023px) {
-  .projects-gallery {
-    grid-template-rows: repeat(2, minmax(170px, 1fr));
-    gap: 7px;
-  }
-
-  .project-overlay {
-    padding: 12px;
-  }
-}
-
-/* Touch devices: keep titles visible */
-@media (hover: none) {
-  .project-overlay {
-    opacity: 1;
-  }
-
-  .project-overlay > div {
-    transform: none;
-  }
-}
-
 
 /* ================= PROJECTS MOSAIC GALLERY ================= */
 
@@ -236,8 +100,8 @@ body {
   grid-template-columns: repeat(4, minmax(0, 1fr));
   grid-template-rows: repeat(2, minmax(0, 1fr));
   grid-template-areas:
-    "one two three three"
-    "four two five six";
+    "one two three three eight"
+    "four two five six seven";
   gap: 8px;
   aspect-ratio: 3.5 / 1;
 }
@@ -262,7 +126,7 @@ body {
   transform: scale(1.05);
 }
 
-/* Image Positions */
+/* Image positions */
 .project-one {
   grid-area: one;
 }
@@ -286,8 +150,14 @@ body {
 .project-six {
   grid-area: six;
 }
+.project-seven {
+  grid-area: seven;
+}
+.project-eight {
+  grid-area: eight;
+}
 
-/* Project Title Overlay */
+/* Project title overlay */
 .project-overlay {
   position: absolute;
   inset: 0;
@@ -351,15 +221,20 @@ body {
   }
 }
 
-/* Touchscreen Devices */
+/* Touchscreen devices */
 @media (hover: none) {
   .project-overlay {
     opacity: 1;
   }
 }
 
-/* Reduced Motion */
+/* ================= REDUCED MOTION ================= */
+
 @media (prefers-reduced-motion: reduce) {
+  .solutions-track {
+    animation: none;
+  }
+
   .project-item img,
   .project-overlay {
     transition: none;

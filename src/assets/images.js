@@ -46,6 +46,7 @@ import Firesmokesensor from "../assets/Firesmokesensor.jpg";
 import Ac from "../assets/Ac.jpg";
 import Technician from "../assets/Technician.jpeg";
 import technicians from "../assets/technicians.jpg";
+import SmartDoor2 from "../assets/SmartDoor2.jpeg";
 
 
 
@@ -99,6 +100,7 @@ const Images = {
   Ac,
   Technician,
   technicians,
+  SmartDoor2,
 };
 
 export default Images;

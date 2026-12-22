@@ -4,24 +4,24 @@ const projects = [
   {
     id: 1,
 
-    image: `${Images.SmartLights}`,
+    image: `${Images.SmartDoor2}`,
     position: "project-one",
   },
   {
     id: 2,
 
-    image: `${Images.EntrancScanner}`,
+    image: `${Images.wallcameras}`,
     position: "project-two",
   },
   {
     id: 3,
-    image: `${Images.Smart}`,
+    image: `${Images.cctvMonitor}`,
     position: "project-three",
   },
   {
     id: 4,
 
-    image: `${Images.netrag}`,
+    image: `${Images.FenceAndLights}`,
     position: "project-four",
   },
   {
@@ -31,8 +31,18 @@ const projects = [
   },
   {
     id: 6,
-    image: `${Images.EntrancScanner}`,
+    image: `${Images.AutomaticGates}`,
     position: "project-six",
+  },
+  {
+    id: 7,
+    image: `${Images.Firesmokesensor}`,
+    position: "project-seven",
+  },
+  {
+    id: 8,
+    image: `${Images.alarm_control_panel}`,
+    position: "project-eight",
   },
 ];
 

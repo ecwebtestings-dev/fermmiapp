@@ -3,55 +3,55 @@ import Images from "../../assets/images";
 const projects = [
   {
     id: 1,
-    image: `${Images.SmartCameraAndLight}`,
+    image: `${Images.wallcameras}`,
     alt: "CCTV camera installation project",
   },
   {
     id: 2,
-   
-    image: `${Images.Compound}`,
+
+    image: `${Images.cctvacamera}`,
     alt: "Fire alarm system installation project",
   },
   {
     id: 3,
-    
-    image: `${Images.Compound}`,
+
+    image: `${Images.Ac}`,
     alt: "Biometric access control installation",
   },
   {
     id: 4,
-   
-    image: `${Images.footageCCTV}`,
+
+    image: `${Images.AutomatedSmartDoor}`,
     alt: "Network infrastructure installation project",
   },
   {
     id: 5,
-    
-    image: `${Images.fire_sensor}`,
+
+    image: `${Images.controlpanel}`,
     alt: "Electric fence installation project",
   },
   {
     id: 6,
-    
+
     image: `${Images.AutomaticGates}`,
     alt: "Electrical installation project",
   },
   {
     id: 7,
-    
+
     image: `${Images.smartdoor}`,
     alt: "Electrical installation project",
   },
   {
     id: 8,
-   
-    image: `${Images.FenceAndLights}`,
+
+    image: `${Images.InstallationSmartDoor2}`,
     alt: "Electrical installation project",
   },
   {
     id: 9,
-  
-    image: `${Images.home_surveillance_cameras}`,
+
+    image: `${Images.Intruderalarms}`,
     alt: "Electrical installation project",
   },
   {
@@ -66,11 +66,9 @@ const projects = [
   },
   {
     id: 12,
-    image: `${Images.InstallationSmartDoor2}`,
+    image: `${Images.SmartDoor2}`,
     alt: "Electrical installation project",
   },
-  
-  
 ];
 
 // Divide projects into groups of six for the mosaic layout.
