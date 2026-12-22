@@ -11,7 +11,6 @@ import {
   Sun,
   ShieldCheck,
   ArrowRight,
-  ChevronRight,
 } from "lucide-react";
 
 import Images from "../../assets/images";
@@ -246,7 +245,7 @@ const ServicesShowcase = () => {
 
               {/* EXPLORE BUTTON */}
               <a
-                href="/contact"
+                href="/appointments"
                 className="mt-6 inline-flex items-center gap-2.5 rounded-md bg-brand-primary px-4 py-3 text-sm font-bold text-white transition-colors duration-300 hover:bg-brand-primary-dark"
               >
                 Explore Solution
@@ -283,15 +282,12 @@ const ServicesShowcase = () => {
                       {category.title}
                     </h3>
 
-                    <p className="mt-1.5 line-clamp-2 text-xs leading-5 text-brand-gray sm:text-sm">
+                    <p className="mt-1.5 line-clamp-2 text-xs leading-3 text-brand-gray sm:text-sm">
                       {category.description}
                     </p>
                   </div>
 
-                  <ChevronRight
-                    size={18}
-                    className="shrink-0 text-brand-muted transition-transform duration-300 group-hover:translate-x-1 group-hover:text-brand-primary"
-                  />
+                  
                 </div>
               </button>
             ))}

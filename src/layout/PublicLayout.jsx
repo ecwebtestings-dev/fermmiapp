@@ -2,6 +2,7 @@ import { Outlet } from "react-router-dom";
 
 import Header from "../components/public/Header";
 import Footer from "../components/public/Footer";
+import AIAssistant from "../components/public/Aiassistant";
 
 const PublicLayout = () => {
   return (
@@ -11,7 +12,7 @@ const PublicLayout = () => {
       <main className="flex-1">
         <Outlet />
       </main>
-
+      <AIAssistant/>
       <Footer />
     </div>
   );
