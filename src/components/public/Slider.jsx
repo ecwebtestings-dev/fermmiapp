@@ -1,6 +1,6 @@
 
 import { useEffect, useState } from "react";
-import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import Images from "../../assets/images";
 
 // HERO SLIDES
@@ -51,12 +51,7 @@ function HeroSlider() {
     setActiveSlide((current) => (current + 1) % heroSlides.length);
   };
 
-  const previousSlide = () => {
-    setActiveSlide(
-      (current) => (current - 1 + heroSlides.length) % heroSlides.length
-    );
-  };
-
+  
   // AUTOMATIC SLIDE ROTATION
   useEffect(() => {
     const sliderInterval = setInterval(() => {
@@ -133,22 +128,14 @@ function HeroSlider() {
         ))}
       </div>
 
-      {/* PREVIOUS */}
-      <button
-        type="button"
-        onClick={previousSlide}
-        aria-label="Previous slide"
-        className="absolute left-3 top-1/2 z-30 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-white/25 bg-brand-dark/60 text-white/50 transition-colors hover:border-brand-primary hover:bg-brand-primary sm:left-5 sm:h-11 sm:w-11 md:left-8 md:h-12 md:w-12"
-      >
-        <ArrowLeft size={19} />
-      </button>
+
 
       {/* NEXT */}
       <button
         type="button"
         onClick={nextSlide}
         aria-label="Next slide"
-        className="absolute right-3 top-1/2 z-30 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-white/25 bg-brand-dark/60 text-white transition-colors hover:border-brand-primary hover:bg-brand-primary sm:right-5 sm:h-11 sm:w-11 md:right-8 md:h-12 md:w-12"
+        className="absolute right-3 top-1/2 z-30 h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-white/25 bg-brand-dark/60 text-white transition-colors hover:border-brand-primary hover:bg-brand-primary sm:right-5 sm:flex sm:h-11 sm:w-11 md:right-8 md:h-12 md:w-12"
       >
         <ArrowRight size={19} />
       </button>

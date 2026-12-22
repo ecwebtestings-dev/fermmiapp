@@ -26,23 +26,13 @@ const projects = [
   },
   {
     id: 5,
-    image: `${Images.smartdoor}`,
+    image: `${Images.AutomatedSmartDoor}`,
     position: "project-five",
   },
   {
     id: 6,
     image: `${Images.AutomaticGates}`,
     position: "project-six",
-  },
-  {
-    id: 7,
-    image: `${Images.Firesmokesensor}`,
-    position: "project-seven",
-  },
-  {
-    id: 8,
-    image: `${Images.alarm_control_panel}`,
-    position: "project-eight",
   },
 ];
 

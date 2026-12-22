@@ -5,11 +5,13 @@ import PublicLayout from "../layout/PublicLayout";
 import Services from "../pages/public/Services";
 import Appointments from "../pages/public/Appointments";
 import Projects from "../pages/projects/Projects";
+import ScrollToTop from "../components/public/ScrollPosition";
 
 
 export default function Approutes() {
   return (
     <>
+      <ScrollToTop/>
       <Routes>
         <Route element={<PublicLayout/>}>
           <Route path="/" element={<Home />} />
