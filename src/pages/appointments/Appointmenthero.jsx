@@ -64,7 +64,7 @@ const Appointment = () => {
       id: 1,
       icon: Mail,
       title: "Email",
-      description: "info@fermi.co.ug",
+      description: "fermielectrictech@gmail.com",
     },
     {
       id: 2,
@@ -76,7 +76,7 @@ const Appointment = () => {
       id: 3,
       icon: Phone,
       title: "Phone Number",
-      description: "+256 760271098",
+      description: "0760271098 / 0754130885",
     },
   ];
 
