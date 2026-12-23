@@ -1,13 +1,13 @@
-import axiosClient from "./apiClient";
+import apiClient from "./apiClient";
 
 // Change password
-export const changePassword = (passwordData) =>axiosClient.patch("/password", passwordData);
+export const changePassword = (passwordData) =>apiClient.patch("/password", passwordData);
 
 // Change username or email
-export const updateUsernameOrEmail = (userData) =>axiosClient.patch("/usernameOrEmail", userData);
+export const updateUsernameOrEmail = (userData) =>apiClient.patch("/usernameOrEmail", userData);
 
 // Delete account
 export const deleteAccount = (accountData = {}) =>
-  axiosClient.delete("/deleteAccount", {
+  apiClient.delete("/deleteAccount", {
     data: accountData,
   });

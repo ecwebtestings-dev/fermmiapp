@@ -1,11 +1,11 @@
-import axiosClient from "./apiClient";
+import apiClient from "./apiClient";
 
 
 // LOGIN.
-export const login = (credentials) =>axiosClient.post("/login", credentials);
+export const login = (credentials) =>apiClient.post("/login", credentials);
 
 // LOGOUT.
-export const logout = () => axiosClient.post("/logout");
+export const logout = () => apiClient.post("/logout");
 
 // GET AUTHENTICATED USER.
-export const getMe = () => axiosClient.get("/getMe");
+export const getMe = () => apiClient.get("/getMe");
