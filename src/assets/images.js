@@ -47,6 +47,14 @@ import Ac from "../assets/Ac.jpg";
 import Technician from "../assets/Technician.jpeg";
 import technicians from "../assets/technicians.jpg";
 import SmartDoor2 from "../assets/SmartDoor2.jpeg";
+import motionsensor from "../assets/motionsensor.jpg";
+import intercom from "../assets/intercom.jpg";
+import gps from "../assets/gps.jpg";
+import autogate from "../assets/autogate.jpg";
+import solarresizing from "../assets/solarresizing.jpg";
+import elevator from "../assets/elevator.jpg";
+import heater from "../assets/heater.jpg";
+import cctvinstall from "../assets/solar.jpg";
 
 
 
@@ -101,6 +109,14 @@ const Images = {
   Technician,
   technicians,
   SmartDoor2,
+  solarresizing,
+  gps,
+  motionsensor,
+  intercom,
+  autogate,
+  elevator,
+  heater,
+  cctvinstall
 };
 
 export default Images;

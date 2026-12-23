@@ -16,23 +16,28 @@ import {
 import Images from "../../assets/images";
 
 // SERVICE CATEGORIES
+
+
 const serviceCategories = [
   {
     id: "security",
-    title: "Security",
+    title: "Security Systems",
     icon: Camera,
     description:
-      "Improve property security with professionally installed surveillance and monitoring systems.",
+      "Reliable security and surveillance systems for your property.",
     services: [
       "CCTV Camera Installation",
+      "Intrusion Alarm Installation",
+      "Alarm System Installation",
+      "Motion Detection Sensor Installation",
       "Electric Fence Installation",
-      "GPS Tracker Installation",
-      "Motion Sensor Installation",
+      "GPS Tracking Installation",
     ],
     features: [
       "CCTV surveillance systems",
-      "Perimeter security",
-      "Vehicle tracking",
+      "Intrusion detection",
+      "Motion detection sensors",
+      "GPS vehicle tracking",
     ],
     image: Images.securitycameras,
   },
@@ -41,10 +46,16 @@ const serviceCategories = [
     title: "Access Control",
     icon: Fingerprint,
     description:
-      "Control entry to buildings and properties through reliable access control systems.",
-    services: ["Fingerprint Access Control", "Automatic Gate Installation"],
+      "Reliable access control, intercom and automated gate systems.",
+    services: [
+      "Fingerprint Access Control Installation",
+      "Access Control Installation",
+      "Intercom Installation",
+      "Automatic Gate Installation",
+    ],
     features: [
       "Biometric access systems",
+      "Intercom communication",
       "Automated gate systems",
       "Controlled entry solutions",
     ],
@@ -54,55 +65,59 @@ const serviceCategories = [
     id: "fire",
     title: "Fire Detection",
     icon: Flame,
-    description:
-      "Protect people and property with fire detection and alarm systems.",
-    services: ["Fire Alarm System Installation"],
+    description: "Fire detection and alarm systems for building safety.",
+    services: [
+      "Fire Alarm System Installation",
+      "Fire Detection System Installation",
+    ],
     features: [
-      "Fire alarm installation",
       "Fire detection systems",
+      "Fire alarm installation",
       "Building safety systems",
     ],
     image: Images.Firesmokesensor,
   },
   {
     id: "electrical",
-    title: "Electrical",
+    title: "Electrical Installation",
     icon: Lightbulb,
-    description:
-      "Improve visibility and functionality through practical lighting installations.",
+    description: "Professional electrical and lighting installations.",
     services: [
+      "Electrical Installation",
       "Office Lighting Installation",
       "Compound Lighting Installation",
     ],
-    features: ["Office lighting", "Outdoor lighting", "Compound illumination"],
+    features: [
+      "Electrical installations",
+      "Office lighting",
+      "Outdoor and compound lighting",
+    ],
     image:
       "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1400&q=90",
   },
   {
     id: "climate",
-    title: "AC & Water Heaters",
+    title: "Air Conditioning",
     icon: ThermometerSun,
-    description:
-      "Improve indoor comfort through air conditioning and water heater installations.",
-    services: ["Air Conditioning Installation", "Water Heater Installation"],
+    description: "Air conditioning and refrigeration installation services.",
+    services: ["Air Conditioning Installation", "Refrigeration Services"],
     features: [
       "Air conditioning systems",
-      "Water heater installation",
-      "Indoor comfort solutions",
+      "Refrigeration solutions",
+      "Indoor climate comfort",
     ],
     image: Images.Ac,
   },
   {
     id: "networking",
-    title: "Networking Setup",
+    title: "Networking & POS",
     icon: Network,
-    description:
-      "Connect offices and facilities through structured network installations.",
-    services: ["Network Setup"],
+    description: "Network infrastructure and point-of-sale installations.",
+    services: ["LAN and WAN Setup", "Point of Sale (POS) System Installation"],
     features: [
+      "LAN and WAN networking",
       "Network infrastructure",
-      "Structured connectivity",
-      "Office networking",
+      "POS system installation",
     ],
     image: Images.Technician,
   },
@@ -110,8 +125,7 @@ const serviceCategories = [
     id: "transport",
     title: "Elevators & Escalators",
     icon: Building2,
-    description:
-      "Installation services for vertical transportation systems in buildings.",
+    description: "Professional elevator and escalator installation services.",
     services: ["Elevator Installation", "Escalator Installation"],
     features: [
       "Elevator installation",
@@ -122,19 +136,24 @@ const serviceCategories = [
   },
   {
     id: "energy",
-    title: "Energy Solutions",
+    title: "Solar & Water Heating",
     icon: Sun,
-    description:
-      "Make use of solar energy through professionally installed solar panel systems.",
-    services: ["Solar Panel Installation"],
+    description: "Solar installations and water heating solutions.",
+    services: [
+      "Solar Panel Installation",
+      "Solar System Sizing and Installation",
+      "Solar Water Heater Installation",
+    ],
     features: [
       "Solar panel installation",
-      "Solar energy systems",
-      "Solar system integration",
+      "Solar system sizing",
+      "Solar water heating",
     ],
-    image: Images.compoundcctv,
+    image: Images.Technician,
   },
 ];
+
+
 
 const ServicesShowcase = () => {
   const [activeCategory, setActiveCategory] = useState("security");

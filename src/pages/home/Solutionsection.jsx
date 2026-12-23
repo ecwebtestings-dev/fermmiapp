@@ -3,51 +3,138 @@ import { ShieldCheck, Clock3, Sun, Headset, ArrowRight } from "lucide-react";
 
 import Images from "../../assets/images";
 
+
 const solutions = [
   {
     id: 1,
-    title: "CCTV Surveillance",
-    description: "Camera installation for property monitoring and protection.",
-    image: Images.cctvMonitor,
-    alt: "Installed CCTV surveillance camera",
+    title: "CCTV camera installation",
+    description: "Professional camera installation for property surveillance.",
+    image: Images.cctvinstall,
+    alt: "CCTV surveillance camera",
   },
   {
     id: 2,
-    title: "Fire Detection & Alarms",
-    description: "Early fire detection and emergency warning systems.",
-    image: Images.controlpanel,
-    alt: "Fire detection and alarm installation",
+    title: "Electric fence installation",
+    description: "Perimeter electric fencing for property protection.",
+    image: Images.FenceAndLights,
+    alt: "Electric perimeter security",
   },
   {
     id: 3,
-    title: "Access Control Systems",
-    description: "Secure entry using biometric and electronic technologies.",
-    image: Images.AutomatedSmartDoor,
-    alt: "Electronic access control installation",
+    title: "Intrusion & alarm systems",
+    description: "Alarm systems for detecting unauthorized access.",
+    image: Images.Intruderalarms,
+    alt: "Intrusion alarm system",
   },
   {
     id: 4,
-    title: "Intruder Alarm Systems",
-    description: "Intrusion detection systems for improved property security.",
-    image: Images.Intruderalarms,
-    alt: "Intruder alarm system",
+    title: "Motion setection sensors",
+    description: "Motion sensors for security monitoring and detection.",
+    image: Images.motionsensor,
+    alt: "Motion detection sensor",
   },
   {
     id: 5,
-    title: "Network Infrastructure",
-    description:
-      "Structured cabling and reliable network connectivity installations.",
-    image: Images.WorkingRank,
-    alt: "Network infrastructure installation",
+    title: "Access control installation",
+    description: "Biometric and electronic access control systems.",
+    image: Images.AutomatedSmartDoor,
+    alt: "Fingerprint access control system",
   },
   {
     id: 6,
-    title: "Elevator & Escalator Systems",
-    description: "Integrated automation for convenient building management.",
+    title: "Intercom installation",
+    description: "Intercom systems for convenient communication and entry.",
+    image: Images.intercom,
+    alt: "Intercom installation",
+  },
+  {
+    id: 7,
+    title: "Automatic gate installation",
+    description: "Automated gate systems for controlled property access.",
+    image: Images.autogate,
+    alt: "Automatic gate system",
+  },
+  {
+    id: 8,
+    title: "GPS tracking installation",
+    description: "Vehicle GPS tracking and monitoring solutions.",
+    image: Images.gps,
+    alt: "GPS tracking installation",
+  },
+  {
+    id: 9,
+    title: "POS system installation",
+    description: "Point-of-sale systems for business operations.",
+    image: Images.WorkingRank,
+    alt: "Point of sale system",
+  },
+  {
+    id: 10,
+    title: "Fire alarm systems",
+    description: "Fire detection and alarm systems for building safety.",
+    image: Images.controlpanel,
+    alt: "Fire alarm control panel",
+  },
+  {
+    id: 11,
+    title: "Electrical installation",
+    description: "Electrical installation for homes and businesses.",
+    image: Images.Technician,
+    alt: "Electrical installation",
+  },
+  {
+    id: 12,
+    title: "Office & compound lighting",
+    description: "Indoor and outdoor lighting installation.",
+    image: Images.SmartLights,
+    alt: "Office and compound lighting",
+  },
+  {
+    id: 13,
+    title: "Air conditioning & refrigeration",
+    description: "Air conditioning and refrigeration installation.",
+    image: Images.Ac,
+    alt: "Air conditioning installation",
+  },
+  {
+    id: 14,
+    title: "Elevator installation",
+    description:
+      "Elevator installation for residential and commercial buildings.",
+    image: Images.elevator,
+    alt: "Elevator installation",
+  },
+  {
+    id: 15,
+    title: "Escalator installation",
+    description: "Escalator installation for buildings and facilities.",
     image: Images.Lifts,
-    alt: "Smart building automation system",
+    alt: "Escalator installation",
+  },
+  {
+    id: 16,
+    title: "Water heater installation",
+    description: "Water heater installation for reliable hot water.",
+    image: Images.heater,
+    alt: "Water heater installation",
+  },
+  {
+    id: 17,
+    title: "Solar panel Installation",
+    description: "Solar panel installation and system integration.",
+    image: Images.solarresizing,
+    alt: "Solar panel installation",
+  },
+  
+  {
+    id: 19,
+    title: "Network (Wifi) Setup",
+    description: "Network infrastructure and connectivity installation.",
+    image: Images.WorkingRank,
+    alt: "Network infrastructure installation",
   },
 ];
+
 
 const benefits = [
   {
@@ -130,11 +217,11 @@ export default function SolutionsSection() {
                 </div>
 
                 <div className="px-4 py-4 text-center">
-                  <h3 className="mb-2 text-base font-semibold leading-snug text-brand-dark">
+                  <h3 className="mb-2 text-base font-semibold leading-snug text-brand-dark text-left">
                     {solution.title}
                   </h3>
 
-                  <p className="text-sm leading-5 text-brand-gray">
+                  <p className="text-sm leading-5 text-brand-gray text-left">
                     {solution.description}
                   </p>
                 </div>

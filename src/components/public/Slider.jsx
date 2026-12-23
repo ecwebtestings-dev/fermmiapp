@@ -14,7 +14,7 @@ const heroSlides = [
       "Professional electrical installations, maintenance and repair services designed to deliver safe and dependable power solutions.",
     buttonText: "Explore Our Services",
     buttonLink: "/services",
-    image: `${Images.networks}`,
+    image: `${Images.technicians}`,
   },
   {
     id: 2,
