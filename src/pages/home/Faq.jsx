@@ -13,18 +13,20 @@ import {
 
 const faqItems = [
   {
-    question: "What types of security systems do you install?",
+    question: "What security and safety systems do you install?",
     answer: (
       <>
-        We install and integrate a range of security systems to help protect
-        homes, businesses and industrial premises, including:
+        We install a range of security and safety systems for homes, businesses
+        and industrial premises, including:
         <ul className="mt-3 space-y-2">
           {[
-            "High-definition CCTV cameras with remote monitoring.",
-            "Biometric and card-based access control systems.",
-            "Intruder alarms and perimeter security systems.",
+            "CCTV camera installation and remote monitoring.",
+            "Electric fence and perimeter security installation.",
+            "Intruder alarm and motion detection systems.",
+            "Fingerprint access control and intercom installation.",
+            "Automatic gate installation.",
             "Fire detection and alarm systems.",
-            "Integrated security and smart building solutions.",
+            "GPS tracking installation.",
           ].map((item) => (
             <li key={item} className="flex items-start gap-2">
               <CheckCircle2
@@ -42,38 +44,41 @@ const faqItems = [
     question: "Do you offer domestic, commercial and industrial services?",
     answer: (
       <>
-        Yes. We provide services tailored to different environments and project
-        requirements.
+        Yes. We provide installation services suited to different environments
+        and project requirements.
         <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
           {[
             {
               title: "Domestic",
               icon: Home,
               items: [
-                "Home electrical installations",
-                "CCTV and home security",
-                "Fire alarm installation",
-                "Smart home solutions",
+                "Home CCTV and security systems",
+                "Electric fence and automatic gates",
+                "Electrical and lighting installation",
+                "Air conditioning and water heaters",
+                "Solar panel installation",
               ],
             },
             {
               title: "Commercial",
               icon: Building2,
               items: [
-                "Office security systems",
-                "Access control installations",
-                "Fire safety systems",
-                "Network infrastructure",
+                "Office CCTV and access control",
+                "Fire alarms and intruder alarms",
+                "Intercom and automatic gates",
+                "Network and POS installation",
+                "Office lighting and AC installation",
               ],
             },
             {
               title: "Industrial",
               icon: Network,
               items: [
-                "Industrial electrical systems",
-                "Surveillance installations",
-                "Fire detection systems",
-                "Network infrastructure",
+                "Industrial CCTV and perimeter security",
+                "Fire detection and alarm systems",
+                "Electrical installations",
+                "LAN and WAN network setup",
+                "Elevator and escalator installation",
               ],
             },
           ].map((category) => {
@@ -104,24 +109,50 @@ const faqItems = [
     ),
   },
   {
-    question: "What IT support services do you provide?",
+    question: "What electrical and installation services do you provide?",
     answer: (
       <>
-        We provide practical IT and networking services to help clients maintain
-        reliable and efficient technology infrastructure.
+        We provide electrical and equipment installation services for different
+        types of properties, including:
+        <ul className="mt-3 space-y-2">
+          {[
+            "Electrical installation and wiring.",
+            "Office and compound lighting installation.",
+            "Air conditioning and refrigeration installation.",
+            "Water heater installation.",
+            "Elevator and escalator installation.",
+            "Solar panel installation and solar system sizing.",
+          ].map((item) => (
+            <li key={item} className="flex items-start gap-2">
+              <CheckCircle2
+                size={17}
+                className="mt-0.5 shrink-0 text-brand-primary"
+              />
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+      </>
+    ),
+  },
+  {
+    question: "What IT and networking services do you provide?",
+    answer: (
+      <>
+        We install and support technology infrastructure that helps businesses
+        and organisations stay connected and operate efficiently.
         <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
           {[
             {
               icon: Network,
               title: "Network Setup",
               description:
-                "Network installation, configuration and troubleshooting.",
+                "LAN and WAN network installation and configuration.",
             },
             {
               icon: Server,
-              title: "IT Infrastructure",
-              description:
-                "Computer systems, equipment and infrastructure support.",
+              title: "POS Systems",
+              description: "Point-of-sale system installation and setup.",
             },
             {
               icon: Headset,
@@ -151,25 +182,24 @@ const faqItems = [
       </>
     ),
   },
- 
-  
 ];
 
 export default function FAQSection() {
-  const [activeIndex, setActiveIndex] = useState(0);
+  const [activeIndex, setActiveIndex] = useState(null);
 
   const toggleFAQ = (index) => {
     setActiveIndex((currentIndex) => (currentIndex === index ? null : index));
   };
 
   return (
-    <section id="faq" className="relative overflow-hidden bg-brand-light px-4 py-14 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
-      
+    <section
+      id="faq"
+      className="relative overflow-hidden bg-brand-light px-4 py-14 sm:px-6 sm:py-16 lg:px-8 lg:py-20"
+    >
       <div className="relative mx-auto max-w-[1000px]">
         {/* Section Heading */}
         <div className="mb-10 text-center sm:mb-12">
-          <div className="mb-4 inline-flex items-center gap-2 rounded-smpx-4 py-2 text-brand-primary">
-            
+          <div className="mb-4 inline-flex items-center gap-2 rounded-sm px-4 py-2 text-brand-primary">
             <span className="text-[11px] font-bold uppercase tracking-[0.16em]">
               Frequently Asked Questions
             </span>
@@ -179,9 +209,8 @@ export default function FAQSection() {
             Questions? We Have Answers.
           </h2>
 
-
           <p className="mx-auto mt-4 max-w-2xl text-sm leading-6 text-brand-gray sm:text-base">
-            Find answers to common questions about our electrical, security and
+            Find answers to common questions about our security, electrical and
             IT installation services.
           </p>
         </div>
@@ -194,11 +223,7 @@ export default function FAQSection() {
             return (
               <article
                 key={faq.question}
-                className={`overflow-hidden rounded-md border bg-white transition-shadow duration-300 ${
-                  isOpen
-                    ? "border-brand-border"
-                    : "border-brand-border"
-                }`}
+                className="overflow-hidden rounded-md border border-brand-border bg-white"
               >
                 <button
                   type="button"
@@ -209,7 +234,7 @@ export default function FAQSection() {
                 >
                   <span className="flex min-w-0 items-center gap-3">
                     <span
-                      className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-sm text-xs font-bold transition-colors duration-300 ${
+                      className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-sm text-xs font-bold ${
                         isOpen
                           ? "bg-brand-primary text-white"
                           : "bg-brand-primary-soft text-brand-primary"
@@ -267,8 +292,6 @@ export default function FAQSection() {
               Talk to an Engineer
               <ArrowRight size={16} />
             </a>
-
-        
           </div>
         </div>
       </div>

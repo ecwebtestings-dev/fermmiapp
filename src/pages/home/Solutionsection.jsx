@@ -65,7 +65,7 @@ const solutions = [
     id: 9,
     title: "POS system installation",
     description: "Point-of-sale systems for business operations.",
-    image: Images.WorkingRank,
+    image: Images.pos,
     alt: "Point of sale system",
   },
   {

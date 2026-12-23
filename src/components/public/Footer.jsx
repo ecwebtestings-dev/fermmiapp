@@ -93,7 +93,14 @@ export default function Footer() {
                 className="flex items-center gap-3 text-sm text-slate-400 transition-colors hover:text-white"
               >
                 <Phone size={16} />
-                +256 760 271 098
+                +256760 271 098
+              </a>
+              <a
+                href="tel:+256754130885"
+                className="flex items-center gap-3 text-sm text-slate-400 transition-colors hover:text-white"
+              >
+                <Phone size={16} />
+                +256754130885
               </a>
 
               <a

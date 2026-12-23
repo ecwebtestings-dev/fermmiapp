@@ -72,7 +72,7 @@ export default function AIAssistant({ name = "Fermi Assistant" }) {
       console.error("Fermi Assistant:", error);
 
       if (chat === chatRef.current) {
-        addMessage("ai", "Response interupted.Please try again");
+        addMessage("ai", "Response interupted");
       }
     } finally {
       if (chat === chatRef.current) {
@@ -89,7 +89,7 @@ export default function AIAssistant({ name = "Fermi Assistant" }) {
         aria-label="Open chat"
         className="fixed bottom-5 right-5 z-50 grid h-14 w-14 sm:h-16 sm:w-16 place-items-center rounded-full bg-[#087fe5] text-white shadow-lg hover:bg-[#061426] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#087fe5]"
       >
-        <Headphones size={25} />
+        <Headphones size={20} />
       </button>
     );
   }
@@ -104,7 +104,7 @@ export default function AIAssistant({ name = "Fermi Assistant" }) {
 
       <header className="flex items-center gap-2.5 border-b border-[#e2e8f0] px-4 py-3 sm:gap-3 sm:px-5 sm:py-4">
         <div className="grid h-10 w-10 sm:h-12 sm:w-12 place-items-center rounded-full bg-[#087fe5] text-white">
-          <Headphones size={22} />
+          <Headphones size={14} />
         </div>
 
         <div className="flex-1 min-w-0">

@@ -16,8 +16,6 @@ import {
 import Images from "../../assets/images";
 
 // SERVICE CATEGORIES
-
-
 const serviceCategories = [
   {
     id: "security",
@@ -39,7 +37,7 @@ const serviceCategories = [
       "Motion detection sensors",
       "GPS vehicle tracking",
     ],
-    image: Images.securitycameras,
+    image: Images.cctvinstall,
   },
   {
     id: "access",
@@ -75,7 +73,7 @@ const serviceCategories = [
       "Fire alarm installation",
       "Building safety systems",
     ],
-    image: Images.Firesmokesensor,
+    image: Images.controlpanel,
   },
   {
     id: "electrical",
@@ -92,8 +90,7 @@ const serviceCategories = [
       "Office lighting",
       "Outdoor and compound lighting",
     ],
-    image:
-      "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1400&q=90",
+    image: Images.Technician,
   },
   {
     id: "climate",
@@ -119,7 +116,7 @@ const serviceCategories = [
       "Network infrastructure",
       "POS system installation",
     ],
-    image: Images.Technician,
+    image: Images.WorkingRank,
   },
   {
     id: "transport",
@@ -149,11 +146,9 @@ const serviceCategories = [
       "Solar system sizing",
       "Solar water heating",
     ],
-    image: Images.Technician,
+    image: Images.solarresizing,
   },
 ];
-
-
 
 const ServicesShowcase = () => {
   const [activeCategory, setActiveCategory] = useState("security");
@@ -225,6 +220,7 @@ const ServicesShowcase = () => {
               key={activeService.id}
               src={activeService.image}
               alt={activeService.title}
+              loading="eager"
               className="absolute inset-0 h-full w-full object-cover"
             />
 
@@ -283,7 +279,7 @@ const ServicesShowcase = () => {
                 aria-pressed={false}
                 className="group flex min-h-[90px] w-full flex-1 items-stretch border-b border-brand-border text-left transition-colors duration-300 hover:bg-brand-light sm:min-h-[100px]"
               >
-                {/* FIXED THUMBNAIL SIZE */}
+                {/* SERVICE IMAGE */}
                 <div className="h-[90px] w-[105px] shrink-0 overflow-hidden bg-brand-light sm:h-[100px] sm:w-[135px] lg:w-[145px]">
                   <img
                     src={category.image}
@@ -301,12 +297,10 @@ const ServicesShowcase = () => {
                       {category.title}
                     </h3>
 
-                    <p className="mt-1.5 line-clamp-2 text-xs leading-3 text-brand-gray sm:text-sm">
+                    <p className="mt-1.5 line-clamp-2 text-xs leading-5 text-brand-gray sm:text-sm">
                       {category.description}
                     </p>
                   </div>
-
-                  
                 </div>
               </button>
             ))}

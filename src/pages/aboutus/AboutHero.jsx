@@ -1,3 +1,4 @@
+import Images from "../../assets/images";
 
 const AboutHero = () => {
   return (
@@ -6,8 +7,7 @@ const AboutHero = () => {
       <div
         className="absolute inset-0 -z-20 bg-cover bg-center"
         style={{
-          backgroundImage:
-            "url('https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=1600&q=85')",
+          backgroundImage: `url(${Images.tech})`,
         }}
       />
 
@@ -15,7 +15,7 @@ const AboutHero = () => {
       <div className="absolute inset-0 -z-10 bg-[#041B38]/15" />
 
       {/* Additional Gradient for Text Readability */}
-      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#041B38] via-[#041B38]/90 to-[#041B38]/45" />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#041B38] via-[#041B38]/50 to-[#041B38]/15" />
 
       {/* Content */}
       <div className="mx-auto w-full max-w-[1600px] px-6 py-24 sm:px-10 lg:px-16 xl:px-20">

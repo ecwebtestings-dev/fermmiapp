@@ -55,6 +55,9 @@ import solarresizing from "../assets/solarresizing.jpg";
 import elevator from "../assets/elevator.jpg";
 import heater from "../assets/heater.jpg";
 import cctvinstall from "../assets/solar.jpg";
+import winter2 from "../assets/winter2.jpg";
+import tech from "../assets/tech.jpg";
+import pos from "../assets/pos.jpg";
 
 
 
@@ -116,7 +119,10 @@ const Images = {
   autogate,
   elevator,
   heater,
-  cctvinstall
+  cctvinstall,
+  winter2,
+  tech,
+  pos
 };
 
 export default Images;
