@@ -6,9 +6,9 @@ import { getToken } from "../utils/Tokenstorage";
 const PUBLIC_AUTH_PATHS = ["/login"];
 
 
-const API_URL = import.meta.env.VITE_API_URL?.trim();
+const API_URL = import.meta.env.VITE_API_URL;
 
-const version = `${API_URL}/v1`
+const version = `${API_URL}/v1`;
 
 
 // AXIOS INSTANCE
