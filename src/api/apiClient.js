@@ -1,19 +1,23 @@
-
 import axios from "axios";
 import { getToken } from "../utils/Tokenstorage";
 
-// PUBLIC AUTHENTICATION ENDPOINTS
-const PUBLIC_AUTH_PATHS = ["/login"];
+// ENDPOINTS THAT DON'T NEED A TOKEN
+const PUBLIC_ROUTES = [
+  { method: "post", path: "/login" },
+  { method: "get", path: "/services" },
+  { method: "post", path: "/inquiry" },
+  { method: "post", path: "/appointments" },
+];
 
+const API_URL = import.meta.env.VITE_API_URL?.trim().replace(/\/+$/, "");
 
-const API_URL = import.meta.env.VITE_API_URL;
-
-const version = `${API_URL}/v1`;
-
+if (!API_URL) {
+  console.error("VITE_API_URL is missing. Check your environment variables.");
+}
 
 // AXIOS INSTANCE
 const apiClient = axios.create({
-  baseURL: version,
+  baseURL: `${API_URL}/v1`,
   timeout: 60000,
   headers: {
     Accept: "application/json",
@@ -21,18 +25,15 @@ const apiClient = axios.create({
   },
 });
 
+// CHECK WHETHER A REQUEST IS PUBLIC (METHOD + PATH)
+const isPublicRequest = (config) => {
+  const path = (config?.url || "").split("?")[0].replace(/\/+$/, "");
+  const method = (config?.method || "get").toLowerCase();
 
-
-// CHECK WHETHER A REQUEST IS A PUBLIC AUTH REQUEST
-const isPublicAuthRequest = (url = "") => {
-  const requestPath = url.split("?")[0].replace(/\/+$/, "");
-
-  return PUBLIC_AUTH_PATHS.some((path) =>
-    requestPath.endsWith(path)
+  return PUBLIC_ROUTES.some(
+    (route) => route.method === method && route.path === path,
   );
 };
-
-
 
 // GET THE TOKEN ATTACHED TO AN AXIOS REQUEST
 const getRequestToken = (config) => {
@@ -48,14 +49,12 @@ const getRequestToken = (config) => {
   return authorization.replace(/^Bearer\s+/i, "");
 };
 
-
-
-// ATTACH CURRENT TOKEN TO EVERY REQUEST
+// ATTACH TOKEN TO PROTECTED REQUESTS ONLY
 apiClient.interceptors.request.use(
   (config) => {
     const token = getToken();
 
-    if (token) {
+    if (token && !isPublicRequest(config)) {
       config.headers.Authorization = `Bearer ${token}`;
     } else {
       delete config.headers.Authorization;
@@ -63,9 +62,8 @@ apiClient.interceptors.request.use(
 
     return config;
   },
-  (error) => Promise.reject(error)
+  (error) => Promise.reject(error),
 );
-
 
 // EXTRACT FIELD VALIDATION ERRORS
 export function getFieldErrors(error) {
@@ -77,7 +75,7 @@ export function getFieldErrors(error) {
     Object.entries(errors).map(([field, messages]) => [
       field,
       Array.isArray(messages) ? messages[0] : String(messages),
-    ])
+    ]),
   );
 }
 
@@ -88,16 +86,13 @@ export function getErrorMessage(error) {
   }
 
   if (!error?.response) {
-    return "Not connected. Check your internet.";
+    return "Unable to reach the server. Check your internet and try again.";
   }
 
   const { status, data } = error.response;
-  const requestUrl = error.config?.url || "";
-
-  const isAuthRequest = isPublicAuthRequest(requestUrl);
 
   // SESSION EXPIRATION IS HANDLED BY AUTH CONTEXT
-  if ([401, 419].includes(status) && !isAuthRequest) {
+  if ([401, 419].includes(status) && !isPublicRequest(error.config)) {
     return "";
   }
 
@@ -105,9 +100,7 @@ export function getErrorMessage(error) {
     const firstFieldError = Object.values(getFieldErrors(error))[0];
 
     return (
-      firstFieldError ||
-      data?.message ||
-      "Please check the form and try again."
+      firstFieldError || data?.message || "Please check the form and try again."
     );
   }
 
@@ -133,23 +126,15 @@ export function getErrorMessage(error) {
 // HANDLE API RESPONSE ERRORS
 apiClient.interceptors.response.use(
   (response) => response,
-
   (error) => {
     const status = error.response?.status;
-    const requestUrl = error.config?.url || "";
 
-    // IGNORE NON-SESSION ERRORS AND PUBLIC LOGIN REQUESTS
-    if (
-      ![401, 419].includes(status) ||
-      isPublicAuthRequest(requestUrl)
-    ) {
+    // IGNORE NON-SESSION ERRORS AND PUBLIC REQUESTS
+    if (![401, 419].includes(status) || isPublicRequest(error.config)) {
       return Promise.reject(error);
     }
 
-    // TOKEN USED BY THE FAILED REQUEST
     const requestToken = getRequestToken(error.config);
-
-    // CURRENTLY SAVED TOKEN
     const currentToken = getToken();
 
     // IGNORE REQUESTS BELONGING TO AN OLD SESSION
@@ -158,18 +143,13 @@ apiClient.interceptors.response.use(
     }
 
     // PREVENT MULTIPLE SESSION-EXPIRATION EVENTS
-    if (
-      typeof window !== "undefined" &&
-      !window.__fermiSessionExpired
-    ) {
+    if (typeof window !== "undefined" && !window.__fermiSessionExpired) {
       window.__fermiSessionExpired = true;
-
-      // NOTIFY AUTH CONTEXT
       window.dispatchEvent(new Event("Fermi:session-expired"));
     }
 
     return Promise.reject(error);
-  }
+  },
 );
 
 export default apiClient;

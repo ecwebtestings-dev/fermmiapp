@@ -1,15 +1,15 @@
 import apiClient from "./apiClient";
 
-const services = "/services";
+const ServiceEndpoint = "/services";
 
-// Get all services
-export const getServices = (params = {}) =>apiClient.get(services, { params });
+// Get all Service
+export const getService = (params = {}) =>apiClient.get(`${ServiceEndpoint}`, { params });
 
 // Create a service
-export const createService = (serviceData) =>apiClient.post(services, serviceData);
+export const createService = (serviceData) =>apiClient.post(`${ServiceEndpoint}`, serviceData);
 
 // Update a service
-export const updateService = (serviceId, serviceData) =>apiClient.patch(`${services}/${serviceId}`, serviceData);
+export const updateService = (serviceId, serviceData) =>apiClient.patch(`${ServiceEndpoint}/${serviceId}`, serviceData);
 
 // Delete a service
-export const deleteService = (serviceId) =>apiClient.delete(`${services}/${serviceId}`);
+export const deleteService = (serviceId) =>apiClient.delete(`${ServiceEndpoint}/${serviceId}`);

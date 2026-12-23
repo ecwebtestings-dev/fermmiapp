@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { Phone, CheckCircle2, Mail, Headset } from "lucide-react";
 
 import { createAppointment } from "../../api/appointment";
-import { getServices } from "../../api/services";
+import { getService } from "../../api/services";
 import { getFieldErrors } from "../../api/apiClient";
 
 const Appointment = () => {
@@ -36,7 +36,7 @@ const Appointment = () => {
         setServicesLoading(true);
         setServicesError("");
 
-        const response = await getServices();
+        const response = await getService();
 
         const responseData = response.data;
 
