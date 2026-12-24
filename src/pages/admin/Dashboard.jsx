@@ -158,7 +158,7 @@ const Dashboard = () => {
 
       {/* RECENT ACTIVITY */}
       <section className="rounded-sm border border-[#e2e8f0] bg-white">
-        <div className="border-b border-[#e2e8f0] px-4 py-3">
+        <div className="px-4 py-3">
           <h2 className="font-semibold text-[#061426]">Recent Activity</h2>
 
           <p className="mt-1 text-xs text-gray-500">
