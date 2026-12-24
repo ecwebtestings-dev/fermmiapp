@@ -86,8 +86,7 @@ export default function AIAssistant({ name = "Fermi Assistant" }) {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        aria-label="Open chat"
-        className="fixed bottom-5 right-5 z-50 grid h-14 w-14 sm:h-16 sm:w-16 place-items-center rounded-full bg-[#087fe5] text-white shadow-lg hover:bg-[#061426] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#087fe5]"
+        className="fixed bottom-5 right-5 z-50 grid h-14 w-14 sm:h-16 sm:w-16 place-items-center rounded-full bg-[#087fe5] text-white shadow-lg hover:cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#087fe5]"
       >
         <Headphones size={20} />
       </button>
