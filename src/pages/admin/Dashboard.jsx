@@ -117,10 +117,6 @@ const Dashboard = () => {
     <div className="space-y-5">
       {/* PAGE INTRODUCTION */}
       <div className="space-y-3">
-        <h1 className="text-xl font-semibold text-[#061426] sm:text-2xl">
-          Overview
-        </h1>
-
         <div className="relative overflow-hidden rounded-sm bg-[#087fe5] px-4 py-5 text-white sm:px-6 sm:py-6">
           <div className="relative z-10">
             <p className="text-lg font-semibold sm:text-xl">
@@ -128,7 +124,7 @@ const Dashboard = () => {
             </p>
 
             <p className="mt-2 max-w-2xl text-sm leading-relaxed text-white/90">
-              Welcome to the FERMI administration dashboard. Here's an overview
+               Here's an overview
               of your activities and operations.
             </p>
           </div>

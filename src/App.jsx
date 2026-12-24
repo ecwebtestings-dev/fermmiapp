@@ -3,20 +3,8 @@ import AdminRoutes from "./routes/AdminRoutes";
 
 export default function App() {
   const hostname = window.location.hostname;
-  const pathname = window.location.pathname;
 
-  const isAdminDomain = hostname === "admins.fermi.co.ug";
+  const isAdminDomain = hostname === "admin.fermi.co.ug";
 
-  const isAdminPath =
-    pathname === "/login" ||
-    pathname === "/dashboard" ||
-    pathname === "/settings" ||
-    pathname === "/services" ||
-    pathname === "/appointments" ||
-    pathname === "/inquiries" ||
-    pathname === "/admin-accounts" ||
-    pathname === "/audit-logs" ||
-    pathname === "/profile";
-
-  return isAdminDomain || isAdminPath ? <AdminRoutes /> : <Approutes />;
+  return isAdminDomain ? <AdminRoutes /> : <Approutes />;
 }
