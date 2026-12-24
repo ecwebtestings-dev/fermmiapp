@@ -20,10 +20,8 @@ export default function Approutes() {
           <Route path="/services" element={<Services />} />
           <Route path="/appointments" element={<Appointments />} />
           <Route path="/projects" element={<Projects />} />
+          <Route path="*" element={<NotFound />} />
         </Route>
-      </Routes>
-      <Routes>
-        <Route path="*" element={<NotFound />} />
       </Routes>
     </>
   );
