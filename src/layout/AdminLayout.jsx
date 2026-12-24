@@ -102,6 +102,7 @@ const AdminLayout = () => {
       setUnreadCount(Number(result?.unread_count) || 0);
     } catch (error) {
       console.error("Failed to load notifications:", error);
+
       setNotificationError(
         error.response?.data?.message || "Unable to load notifications.",
       );
@@ -245,6 +246,7 @@ const AdminLayout = () => {
     });
   };
 
+  // Logout
   const handleLogout = async () => {
     if (loggingOut) return;
 
@@ -259,6 +261,7 @@ const AdminLayout = () => {
     }
   };
 
+  // Navigation link styles
   const linkClasses = ({ isActive }) =>
     `flex items-center gap-3 rounded-md px-3 py-3 text-sm font-medium transition ${
       isActive
@@ -282,8 +285,8 @@ const AdminLayout = () => {
           sidebarOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >
-        {/* BRAND */}
-        <div className="flex h-20 shrink-0 items-center justify-between border-b border-[#e2e8f0] px-5">
+        {/* DESKTOP BRAND */}
+        <div className="hidden h-16 shrink-0 items-center border-b border-[#e2e8f0] px-5 lg:flex">
           <div>
             <h1 className="text-2xl font-bold tracking-wide text-[#061426]">
               FERMI
@@ -293,10 +296,17 @@ const AdminLayout = () => {
               ELECTRICAL & IT SOLUTIONS
             </p>
           </div>
+        </div>
+
+        {/* MOBILE SIDEBAR HEADER */}
+        <div className="flex h-16 shrink-0 items-center justify-between border-b border-[#e2e8f0] px-4 lg:hidden">
+          <p className="text-xs font-semibold uppercase tracking-wider text-gray-400">
+            Navigation
+          </p>
 
           <button
             onClick={() => setSidebarOpen(false)}
-            className="text-gray-500 lg:hidden"
+            className="text-gray-500 hover:text-[#087fe5]"
             aria-label="Close sidebar"
           >
             <X size={21} />
@@ -331,7 +341,7 @@ const AdminLayout = () => {
           <button
             onClick={handleLogout}
             disabled={loggingOut}
-            className="flex w-full items-center gap-3 rounded-md px-3 py-3 text-sm font-medium text-red-600 hover:bg-red-50 disabled:opacity-60"
+            className="flex w-full cursor-pointer items-center gap-3 rounded-md px-3 py-3 text-sm font-medium text-red-600 hover:bg-red-50 disabled:opacity-60"
           >
             <LogOut size={19} />
             {loggingOut ? "Signing out..." : "Sign Out"}
@@ -342,18 +352,31 @@ const AdminLayout = () => {
       {/* MAIN CONTENT */}
       <div className="flex h-full min-h-0 min-w-0 flex-1 flex-col overflow-hidden">
         {/* HEADER */}
-        <header className="relative z-30 flex h-16 shrink-0 items-center justify-between border-b border-[#e2e8f0] bg-white px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center gap-3">
+        <header className="relative z-30 flex h-16 shrink-0 items-center justify-between border-b border-[#e2e8f0] bg-white px-3 sm:px-6 lg:px-8">
+          {/* MOBILE MENU AND BRAND */}
+          <div className="flex min-w-0 items-center gap-3">
             <button
               onClick={() => setSidebarOpen(true)}
-              className="text-[#061426] lg:hidden"
+              className="shrink-0 text-[#061426] hover:text-[#087fe5] lg:hidden"
               aria-label="Open sidebar"
             >
               <Menu size={23} />
             </button>
+
+            {/* MOBILE BRAND */}
+            <div className="min-w-0 lg:hidden">
+              <h1 className="text-xl font-bold leading-tight tracking-wide text-[#061426] sm:text-2xl">
+                FERMI
+              </h1>
+
+              <p className="whitespace-nowrap text-[8px] font-semibold tracking-[0.12em] text-[#087fe5] sm:text-[9px] sm:tracking-[0.16em]">
+                ELECTRICAL & IT SOLUTIONS
+              </p>
+            </div>
           </div>
 
-          <div className="flex items-center gap-3 sm:gap-5">
+          {/* RIGHT: NOTIFICATIONS AND USER PROFILE */}
+          <div className="flex shrink-0 items-center gap-2 sm:gap-5">
             {/* NOTIFICATIONS */}
             <div className="relative">
               <button
@@ -373,14 +396,14 @@ const AdminLayout = () => {
 
               {notificationOpen && (
                 <>
-                  {/* Close dropdown when clicking outside */}
+                  {/* CLOSE DROPDOWN WHEN CLICKING OUTSIDE */}
                   <button
                     className="fixed inset-0 z-40 cursor-default"
                     onClick={() => setNotificationOpen(false)}
                     aria-label="Close notifications"
                   />
 
-                  <div className="absolute right-0 top-12 z-50 w-[min(360px,calc(100vw-2rem))] overflow-hidden rounded-md border border-[#e2e8f0] bg-white shadow-lg">
+                  <div className="absolute right-0 top-12 z-50 w-[min(360px,calc(100vw-1.5rem))] overflow-hidden rounded-md border border-[#e2e8f0] bg-white shadow-lg">
                     {/* DROPDOWN HEADER */}
                     <div className="flex items-center justify-between border-b border-[#e2e8f0] px-4 py-3">
                       <div>
@@ -471,9 +494,10 @@ const AdminLayout = () => {
                                 : "bg-white"
                             }`}
                           >
-                            <div className="mt-1 h-2 w-2 shrink-0 rounded-full bg-[#087fe5]">
-                              {notification.read_at && (
-                                <span className="invisible">.</span>
+                            {/* UNREAD INDICATOR */}
+                            <div className="mt-1 h-2 w-2 shrink-0">
+                              {!notification.read_at && (
+                                <span className="block h-2 w-2 rounded-full bg-[#087fe5]" />
                               )}
                             </div>
 
@@ -526,7 +550,8 @@ const AdminLayout = () => {
               </p>
             </div>
 
-            <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#087fe5]/10 text-sm font-semibold text-[#087fe5]">
+            {/* USER AVATAR */}
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#087fe5]/10 text-sm font-semibold text-[#087fe5]">
               {user?.name?.charAt(0)?.toUpperCase() || "F"}
             </div>
           </div>

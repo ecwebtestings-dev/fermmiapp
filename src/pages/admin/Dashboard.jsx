@@ -116,15 +116,26 @@ const Dashboard = () => {
   return (
     <div className="space-y-5">
       {/* PAGE INTRODUCTION */}
-      <div>
+      <div className="space-y-3">
         <h1 className="text-xl font-semibold text-[#061426] sm:text-2xl">
-          Dashboard Overview
+          Overview
         </h1>
 
-        <p className="mt-1 text-sm text-gray-500">
-          Welcome back, {user?.name || "Admin"}. Here's an overview of 
-          .fermi
-        </p>
+        <div className="relative overflow-hidden rounded-sm bg-[#087fe5] px-4 py-5 text-white sm:px-6 sm:py-6">
+          <div className="relative z-10">
+            <p className="text-lg font-semibold sm:text-xl">
+              Welcome back, {user?.name || "Admin"}!
+            </p>
+
+            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-white/90">
+              Welcome to the FERMI administration dashboard. Here's an overview
+              of your activities and operations.
+            </p>
+          </div>
+
+          <div className="pointer-events-none absolute -right-8 -top-10 h-36 w-36 rounded-full bg-white/10" />
+          <div className="pointer-events-none absolute -bottom-16 right-20 h-32 w-32 rounded-full bg-white/10" />
+        </div>
       </div>
 
       {/* SUMMARY STATISTICS */}
