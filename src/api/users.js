@@ -2,7 +2,12 @@ import apiClient from "./apiClient";
 
 const users_endpoint = "/users";
 
+
+//CREATE ADMIN
+export const createadmin = (adminData) => apiClient.post("/register",adminData);
 // Get all users
+
+
 export const getUsers = (params = {}) =>apiClient.get(users_endpoint, { params });
 
 // Get user activity

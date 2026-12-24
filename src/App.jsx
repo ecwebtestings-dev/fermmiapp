@@ -4,7 +4,10 @@ import AdminRoutes from "./routes/AdminRoutes";
 export default function App() {
   const hostname = window.location.hostname;
 
-  const isAdminDomain = hostname === "admins.fermi.co.ug";
+  const isAdminDomain =
+    hostname === "admin.fermi.co.ug" ||
+    hostname === "localhost" ||
+    hostname === "127.0.0.1";
 
   return isAdminDomain ? <AdminRoutes /> : <Approutes />;
 }

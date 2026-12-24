@@ -2,7 +2,13 @@ import { createContext, useContext, useEffect, useState } from "react";
 
 import { login as loginApi, logout as logoutApi, getMe } from "../api/auth";
 
-import {getToken,saveToken,saveUser,clearSession} from "../utils/Tokenstorage";
+import {
+  getToken,
+  getStoredUser,
+  saveToken,
+  saveUser,
+  clearSession,
+} from "../utils/Tokenstorage";
 
 import { onSessionExpiry } from "../utils/Sessionevents";
 
@@ -16,7 +22,8 @@ const extractUser = (response) =>
   response.data;
 
 // EXTRACT TOKEN FROM API RESPONSE
-const extractToken = (response) => { const data = response?.data?.data ?? response?.data;
+const extractToken = (response) => {
+  const data = response?.data?.data ?? response?.data;
 
   return (
     data?.token?.plainTextToken ??
@@ -31,12 +38,21 @@ export function AuthProvider({ children }) {
   const [loading, setLoading] = useState(true);
   const [sessionExpired, setSessionExpired] = useState(false);
 
-  // VERIFY EXISTING SESSION WHEN THE APP STARTS
+  // VERIFY AND RESTORE EXISTING SESSION
   useEffect(() => {
     const initializeAuth = async () => {
-      if (!getToken()) {
+      const token = getToken();
+
+      if (!token) {
         setLoading(false);
         return;
+      }
+
+      // Restore saved profile while checking the token.
+      const savedUser = getStoredUser();
+
+      if (savedUser) {
+        setUser(savedUser);
       }
 
       try {
@@ -49,9 +65,21 @@ export function AuthProvider({ children }) {
 
         saveUser(userData);
         setUser(userData);
-      } catch {
-        clearSession();
-        setUser(null);
+      } catch (error) {
+        const status = error.response?.status;
+
+        // Clear session only when authentication is invalid.
+        if (status === 401 || status === 419) {
+          clearSession();
+          setUser(null);
+        } else {
+          // Preserve saved session during temporary failures.
+          console.error("Unable to verify existing session:", error);
+
+          if (savedUser) {
+            setUser(savedUser);
+          }
+        }
       } finally {
         setLoading(false);
       }
@@ -77,7 +105,6 @@ export function AuthProvider({ children }) {
 
     saveToken(token, remember);
 
-    // RESET SESSION EXPIRATION STATE
     setSessionExpired(false);
 
     if (typeof window !== "undefined") {
